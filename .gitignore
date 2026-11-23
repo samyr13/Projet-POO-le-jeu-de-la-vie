@@ -1,6 +1,6 @@
 # Exécutables (ils se recréent avec make)
 /game
-/jeu
+/jeu_de_la_vie
 /main
 /main-debug
 
