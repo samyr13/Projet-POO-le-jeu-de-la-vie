@@ -1,0 +1,11 @@
+# Exécutables (ils se recréent avec make)
+/game
+/jeu
+/main
+/main-debug
+
+# Fichiers objets de la compilation
+*.o
+
+# Dossiers de sortie du mode console
+*_out/
