@@ -9,3 +9,6 @@
 
 # Dossiers de sortie du mode console
 *_out/
+
+# Fichiers générés par la compilation
+/build/
