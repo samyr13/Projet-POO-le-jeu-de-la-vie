@@ -1,1 +1,52 @@
+#include "jeu/Cellule.h"
+#include "etats/Etat.h"
 #include "jeu/Grille.h"
+
+namespace jdv {
+
+Grille::Grille(int lignes, int colonnes) : lignes(lignes), colonnes(colonnes), cellules(lignes, std::vector<Cellule>(colonnes, Cellule(Etat::getEtatMort()))) {}
+
+int Grille::getLignes() const {
+    return lignes;
+}
+
+int Grille::getColonnes() const {
+    return colonnes;
+}
+
+Cellule& Grille::cellule(int l, int c) {
+    return cellules[l][c];
+}
+
+int Grille::compterVoisinesVivantes(int l, int c) const {
+    int count = 0;
+    for (int i = -1; i <= 1; ++i) {
+        for (int j = -1; j <= 1; ++j) {
+            if (i == 0 && j == 0) continue; 
+            int voisinLigne = l + i;
+            int voisinColonne = c + j;
+            if (voisinLigne >= 0 && voisinLigne < lignes && voisinColonne >= 0 && voisinColonne < colonnes) {
+                if (cellules[voisinLigne][voisinColonne].estVivant()) {
+                    ++count;
+                }
+            }
+        }
+    }
+    return count;
+}
+
+
+bool Grille::operator==(const Grille& autre) const {
+    if (lignes != autre.lignes || colonnes != autre.colonnes) {
+        return false;
+    }
+    for (int i = 0; i < lignes; ++i) {
+        for (int j = 0; j < colonnes; ++j) {
+            if (&cellules[i][j].getEtat() != &autre.cellules[i][j].getEtat()) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
