@@ -1,10 +1,13 @@
-#include "jeu/Cellule.h"
-#include "etats/Etat.h"
 #include "jeu/Grille.h"
+#include "jeu/Cellule.h"
+#include "etats/Morte.h"
 
 namespace jdv {
 
-Grille::Grille(int lignes, int colonnes) : lignes(lignes), colonnes(colonnes), cellules(lignes, std::vector<Cellule>(colonnes, Cellule(Etat::getEtatMort()))) {}
+Grille::Grille(int lignes, int colonnes) 
+    : lignes(lignes), 
+      colonnes(colonnes), 
+      cellules(lignes, std::vector<Cellule>(colonnes, Cellule(Morte::instance()))) {} 
 
 int Grille::getLignes() const {
     return lignes;
@@ -35,7 +38,6 @@ int Grille::compterVoisinesVivantes(int l, int c) const {
     return count;
 }
 
-
 bool Grille::operator==(const Grille& autre) const {
     if (lignes != autre.lignes || colonnes != autre.colonnes) {
         return false;
@@ -50,3 +52,4 @@ bool Grille::operator==(const Grille& autre) const {
     return true;
 }
 
+}
