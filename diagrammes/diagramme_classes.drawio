@@ -101,7 +101,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="classes" name="2. Détail des classes">
-    <mxGraphModel dx="3455" dy="2097" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1900" pageHeight="1900" math="0" shadow="0">
+    <mxGraphModel dx="431" dy="380" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1900" pageHeight="1900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -190,16 +190,16 @@
           <mxGeometry height="88" width="300" y="104" as="geometry" />
         </mxCell>
         <mxCell id="Grille" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Grille" vertex="1">
-          <mxGeometry height="232" width="320" x="550" y="740" as="geometry" />
+          <mxGeometry height="254" width="320" x="550" y="740" as="geometry" />
         </mxCell>
-        <mxCell id="c23" parent="Grille" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-lignes : int&lt;br&gt;-colonnes : int&lt;br&gt;-cellules : std::vector&amp;lt;Cellule&amp;gt;" vertex="1">
-          <mxGeometry height="68" width="320" y="28" as="geometry" />
+        <mxCell id="c23" parent="Grille" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-lignes : int&lt;br&gt;-colonnes : int&lt;br&gt;-cellules : std::vector&amp;lt;std::vector&amp;lt;Cellule&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="70" width="320" y="28" as="geometry" />
         </mxCell>
         <mxCell id="c24" parent="Grille" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="320" y="96" as="geometry" />
+          <mxGeometry height="8" width="320" y="98" as="geometry" />
         </mxCell>
-        <mxCell id="c25" parent="Grille" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+Grille(lignes : int, colonnes : int)&lt;br&gt;+getLignes() : int&lt;br&gt;+getColonnes() : int&lt;br&gt;+cellule(l : int, c : int) : Cellule&amp;amp;&lt;br&gt;+compterVoisinesVivantes(l : int, c : int) : int&lt;br&gt;+operator==(autre : const Grille&amp;amp;) : bool" vertex="1">
-          <mxGeometry height="128" width="320" y="104" as="geometry" />
+        <mxCell id="c25" parent="Grille" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+Grille(lignes : int, colonnes : int)&lt;br&gt;+getLignes() : int&lt;br&gt;+getColonnes() : int&lt;br&gt;+cellule(l : int, c : int) : Cellule&amp;amp;&lt;br&gt;+cellule(l : int, c : int) const : const Cellule&amp;amp;&lt;br&gt;+compterVoisinesVivantes(l : int, c : int) : int&lt;br&gt;+operator==(autre : const Grille&amp;amp;) : bool" vertex="1">
+          <mxGeometry height="148" width="320" y="106" as="geometry" />
         </mxCell>
         <mxCell id="Cellule" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Cellule" vertex="1">
           <mxGeometry height="152" width="300" x="560" y="1060" as="geometry" />
@@ -210,7 +210,7 @@
         <mxCell id="c27" parent="Cellule" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="300" y="56" as="geometry" />
         </mxCell>
-        <mxCell id="c28" parent="Cellule" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+Cellule()&lt;br&gt;+estVivante() : bool&lt;br&gt;+getEtat() : const Etat&amp;amp;&lt;br&gt;+changerEtat(nouvel : const Etat&amp;amp;)" vertex="1">
+        <mxCell id="c28" parent="Cellule" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+Cellule(etatInitial : const Etat&amp;amp;)&lt;br&gt;+estVivant() : bool&lt;br&gt;+getEtat() : const Etat&amp;amp;&lt;br&gt;+changerEtat(nouvel : const Etat&amp;amp;)" vertex="1">
           <mxGeometry height="88" width="300" y="64" as="geometry" />
         </mxCell>
         <mxCell id="Etat" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&amp;laquo;interface&amp;raquo;&lt;br&gt;&lt;i&gt;Etat&lt;/i&gt;" vertex="1">
@@ -222,7 +222,7 @@
         <mxCell id="c30" parent="Etat" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="380" y="72" as="geometry" />
         </mxCell>
-        <mxCell id="c31" parent="Etat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;i&gt;+estVivante() : bool&lt;/i&gt;&lt;br&gt;&lt;i&gt;+suivant(voisines : int, regle : const Regle&amp;amp;) : const Etat&amp;amp;&lt;/i&gt;" vertex="1">
+        <mxCell id="c31" parent="Etat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;i&gt;+estVivant() : bool&lt;/i&gt;&lt;br&gt;&lt;i&gt;+suivant(voisines : int, regle : const Regle&amp;amp;) : const Etat&amp;amp;&lt;/i&gt;" vertex="1">
           <mxGeometry height="48" width="380" y="80" as="geometry" />
         </mxCell>
         <mxCell id="Vivante" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Vivante" vertex="1">
@@ -234,7 +234,7 @@
         <mxCell id="c33" parent="Vivante" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="370" y="56" as="geometry" />
         </mxCell>
-        <mxCell id="c34" parent="Vivante" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-Vivante()&lt;br&gt;&lt;u&gt;+instance() : const Vivante&amp;amp;&lt;/u&gt;&lt;br&gt;+estVivante() : bool&lt;br&gt;+suivant(voisines : int, regle : const Regle&amp;amp;) : const Etat&amp;amp;" vertex="1">
+        <mxCell id="c34" parent="Vivante" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-Vivante()&lt;br&gt;&lt;u&gt;+instance() : const Vivante&amp;amp;&lt;/u&gt;&lt;br&gt;+estVivant() : bool&lt;br&gt;+suivant(voisines : int, regle : const Regle&amp;amp;) : const Etat&amp;amp;" vertex="1">
           <mxGeometry height="88" width="370" y="64" as="geometry" />
         </mxCell>
         <mxCell id="Morte" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Morte" vertex="1">
@@ -246,7 +246,7 @@
         <mxCell id="c36" parent="Morte" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="370" y="56" as="geometry" />
         </mxCell>
-        <mxCell id="c37" parent="Morte" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-Morte()&lt;br&gt;&lt;u&gt;+instance() : const Morte&amp;amp;&lt;/u&gt;&lt;br&gt;+estVivante() : bool&lt;br&gt;+suivant(voisines : int, regle : const Regle&amp;amp;) : const Etat&amp;amp;" vertex="1">
+        <mxCell id="c37" parent="Morte" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-Morte()&lt;br&gt;&lt;u&gt;+instance() : const Morte&amp;amp;&lt;/u&gt;&lt;br&gt;+estVivant() : bool&lt;br&gt;+suivant(voisines : int, regle : const Regle&amp;amp;) : const Etat&amp;amp;" vertex="1">
           <mxGeometry height="88" width="370" y="64" as="geometry" />
         </mxCell>
         <mxCell id="Regle" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&amp;laquo;interface&amp;raquo;&lt;br&gt;&lt;i&gt;Regle&lt;/i&gt;" vertex="1">

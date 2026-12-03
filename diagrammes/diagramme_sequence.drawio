@@ -76,7 +76,7 @@
             <mxPoint x="750" y="360" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m7" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="estVivante()  ×8 voisines">
+        <mxCell id="m7" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="estVivant()  ×8 voisines">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="750" y="390" as="sourcePoint" />
             <mxPoint x="915" y="390" as="targetPoint" />
