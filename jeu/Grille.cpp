@@ -20,6 +20,10 @@ int Grille::getColonnes() const {
 Cellule& Grille::cellule(int l, int c) {
     return cellules[l][c];
 }
+const Cellule& Grille::cellule(int l, int c) const {
+    return cellules[l][c]; //ajouter pour permettre la lecture de cellules dans une grille constante
+}
+
 
 int Grille::compterVoisinesVivantes(int l, int c) const {
     int count = 0;
