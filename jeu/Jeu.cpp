@@ -6,14 +6,14 @@
 
 namespace jdv {
 
-Jeu::Jeu(const Grille& depart, const Regle* regle) : grille(depart), regle(regle), generation(0) {}
+Jeu::Jeu(const Grille& depart, const Regle& regle) : grille(depart), regle(regle), generation(0) {}
 
 bool Jeu::avancer() {
     Grille nouvelleGrille = grille;
     for (int i = 0; i < grille.getLignes(); ++i) {
         for (int j = 0; j < grille.getColonnes(); ++j) {
             int voisinesVivantes = grille.compterVoisinesVivantes(i, j);
-            const Etat& nouvelEtat = grille.cellule(i, j).getEtat().suivant(voisinesVivantes, *regle);
+            const Etat& nouvelEtat = grille.cellule(i, j).getEtat().suivant(voisinesVivantes, regle);
             nouvelleGrille.cellule(i, j).changerEtat(nouvelEtat);
         }
     }
