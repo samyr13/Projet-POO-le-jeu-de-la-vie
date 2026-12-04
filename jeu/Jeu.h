@@ -8,11 +8,11 @@ namespace jdv {
 class Jeu {
 private:
     Grille grille;
-    const Regle* regle;
+    const Regle& regle;
     int generation;
 
 public:
-    Jeu(const Grille& depart, const Regle* regle); 
+    Jeu(const Grille& depart, const Regle& regle); 
     bool avancer();
     const Grille& getGrille() const;
     int getGeneration() const;

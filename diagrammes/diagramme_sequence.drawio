@@ -5,28 +5,28 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="main" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="main()" vertex="1">
-          <mxGeometry height="840" width="140" x="20" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="20" y="20" as="geometry" />
         </mxCell>
         <mxCell id="fichiers" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":GestionFichiers" vertex="1">
-          <mxGeometry height="840" width="140" x="185" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="185" y="20" as="geometry" />
         </mxCell>
         <mxCell id="mode" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":Mode" vertex="1">
-          <mxGeometry height="840" width="140" x="350" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="350" y="20" as="geometry" />
         </mxCell>
         <mxCell id="jeu" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":Jeu" vertex="1">
-          <mxGeometry height="840" width="140" x="515" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="515" y="20" as="geometry" />
         </mxCell>
         <mxCell id="grille" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":Grille" vertex="1">
-          <mxGeometry height="840" width="140" x="680" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="680" y="20" as="geometry" />
         </mxCell>
         <mxCell id="cellule" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":Cellule" vertex="1">
-          <mxGeometry height="840" width="140" x="845" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="845" y="20" as="geometry" />
         </mxCell>
         <mxCell id="etat" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":Etat" vertex="1">
-          <mxGeometry height="840" width="140" x="1010" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="1010" y="20" as="geometry" />
         </mxCell>
         <mxCell id="regle" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value=":Regle" vertex="1">
-          <mxGeometry height="840" width="140" x="1175" y="20" as="geometry" />
+          <mxGeometry height="940" width="140" x="1175" y="20" as="geometry" />
         </mxCell>
         <mxCell id="m1" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="charger(chemin)">
           <mxGeometry relative="1" as="geometry">
@@ -53,10 +53,10 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="boucleJeu" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=22;fontStyle=1;fillColor=none;strokeColor=#888888;" value="loop" vertex="1">
-          <mxGeometry height="590" width="1010" x="330" y="245" as="geometry" />
+          <mxGeometry height="690" width="1150" x="190" y="245" as="geometry" />
         </mxCell>
         <mxCell id="boucleJeug" parent="1" style="text;html=1;fontSize=11;fontStyle=2;" value="[tant que pas stable et pas au maximum]" vertex="1">
-          <mxGeometry height="22" width="260" x="386" y="245" as="geometry" />
+          <mxGeometry height="22" width="260" x="246" y="245" as="geometry" />
         </mxCell>
         <mxCell id="m5" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="avancer()">
           <mxGeometry relative="1" as="geometry">
@@ -148,10 +148,35 @@
             <mxPoint x="420" y="770" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m19" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="sauvegarder(grille)  [console]  /  dessiner  [graphique]">
+        <mxCell id="alt" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=22;fontStyle=1;fillColor=none;strokeColor=#888888;" value="alt" vertex="1">
+          <mxGeometry height="135" width="370" x="200" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="altg1" parent="1" style="text;html=1;fontSize=11;fontStyle=2;" value="[mode console]" vertex="1">
+          <mxGeometry height="22" width="120" x="246" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="m19" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="sauvegarder(grille, chemin)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="420" y="810" as="sourcePoint" />
-            <mxPoint x="255" y="810" as="targetPoint" />
+            <mxPoint x="420" y="830" as="sourcePoint" />
+            <mxPoint x="255" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="altsep" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;strokeColor=#888888;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="855" as="sourcePoint" />
+            <mxPoint x="570" y="855" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="altg2" parent="1" style="text;html=1;fontSize=11;fontStyle=2;" value="[mode graphique]" vertex="1">
+          <mxGeometry height="22" width="120" x="206" y="857" as="geometry" />
+        </mxCell>
+        <mxCell id="m20" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;align=left;spacingLeft=4;" value="dessiner la grille">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="880" as="sourcePoint" />
+            <mxPoint x="420" y="905" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="450" y="880" />
+              <mxPoint x="450" y="905" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>
