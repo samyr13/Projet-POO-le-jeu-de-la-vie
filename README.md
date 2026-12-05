@@ -27,8 +27,10 @@ Le programme prend en paramètre un fichier texte. La première ligne donne le n
 
 ## Les deux modes
 
-- **Console** : le programme calcule les `n` premières itérations et écrit chaque état dans un fichier, au même format que l'entrée. Les fichiers sont rangés dans un dossier `<nom_du_fichier>_out`.
-- **Graphique** : la grille s'affiche dans une fenêtre SFML et la simulation démarre direct. On peut régler la vitesse entre deux itérations.
+- **Console** : le programme calcule les `n` premières itérations. Chaque génération est affichée dans le terminal (`#` pour une cellule vivante, `.` pour une morte) et écrite dans un fichier au même format que l'entrée. Les fichiers sont rangés dans un dossier `<nom_du_fichier>_out` (par exemple `planeur_out/generation_0.txt`, `generation_1.txt`…).
+- **Graphique** : la grille s'affiche dans une fenêtre SFML et la simulation démarre direct. La flèche du haut accélère, celle du bas ralentit. Quand la grille est stable ou que le maximum est atteint, la fenêtre reste ouverte sur la dernière génération.
+
+Dans les deux cas, la simulation s'arrête dès que la grille ne change plus.
 
 ## Compiler et lancer
 
@@ -40,8 +42,77 @@ sudo apt-get install libsfml-dev
 Ensuite :
 ```bash
 make
-./main chemin/vers/fichier.txt
+./jeu_de_la_vie exemples/planeur.txt
 ```
+
+Le programme demande ensuite le mode (1 console, 2 graphique) puis le nombre maximum d'itérations. Sans fichier en paramètre, il demande le chemin au début.
+
+Pour lancer les tests unitaires :
+```bash
+./jeu_de_la_vie --test
+```
+
+Des grilles prêtes à l'emploi sont dans `exemples/` : `planeur.txt`, `clignotant.txt`, `bloc.txt`.
+
+## Organisation du code
+
+```
+etats/        Etat (interface), Vivante, Morte
+regles/       Regle (interface), RegleConway
+jeu/          Cellule, Grille, Jeu
+fichiers/     GestionFichiers, ErreurFichier
+affichage/    Mode (classe abstraite), ModeConsole, ModeGraphique
+tests/        Tests (tests unitaires)
+exemples/     grilles de départ et grilles attendues par les tests
+diagrammes/   diagrammes UML (classes, activité, séquence)
+main.cpp      lecture des arguments, chargement, choix du mode
+```
+
+Tout le code est dans le namespace `jdv`. Les diagrammes sont faits avec draw.io, et une copie en Mermaid s'affiche directement sur GitHub dans [diagrammes/](diagrammes/).
+
+## Architecture
+
+Le programme est découpé en trois parties qui ne se mélangent pas : la logique du jeu, la gestion des fichiers et l'affichage.
+
+### La logique du jeu
+
+- **Cellule** garde un pointeur vers son état. Elle ne sait pas elle-même comment évoluer, elle demande à son état.
+- **Etat** est une interface avec deux méthodes : `estVivant()` et `suivant(voisines, regle)`. **Vivante** et **Morte** l'implémentent. Chacune est un singleton : il n'existe qu'un objet `Vivante` et qu'un objet `Morte` pour tout le programme, et toutes les cellules pointent vers l'un des deux. Le constructeur est privé et la copie est supprimée pour garantir ça.
+- **Regle** est une interface avec `naissance(voisines)` et `survie(voisines)`. **RegleConway** applique les règles de Conway (naissance à 3 voisines, survie à 2 ou 3). Une cellule vivante demande à la règle si elle survit, une cellule morte si elle naît.
+- **Grille** possède ses cellules (`vector<vector<Cellule>>`). Elle compte les voisines vivantes d'une case en ignorant ce qui sort de la grille, et l'opérateur `==` permet de comparer deux grilles. Comme les états sont des singletons, il suffit de comparer les adresses.
+- **Jeu** possède sa grille et garde une référence vers la règle, sans la posséder. `avancer()` calcule la génération suivante dans une deuxième grille, pour que toutes les cellules changent en même temps à partir de la même génération. Elle renvoie `false` quand la nouvelle grille est identique à l'ancienne, c'est-à-dire quand le jeu est stable.
+
+### Les fichiers
+
+- **GestionFichiers** a deux méthodes statiques : `charger` lit un fichier et renvoie une `Grille`, `sauvegarder` écrit une grille dans un fichier.
+- **ErreurFichier** hérite de `std::runtime_error`. Elle est lancée quand un fichier est introuvable ou mal formé (mauvaises dimensions, valeur autre que 0 ou 1, cellules manquantes ou en trop) et elle est attrapée dans le `main`, qui affiche le message au lieu de planter.
+
+### L'affichage
+
+- **Mode** est une classe abstraite avec la méthode `executer(Jeu&)` et le nombre maximum d'itérations.
+- **ModeConsole** crée le dossier `<nom>_out`, puis à chaque génération affiche la grille dans le terminal et la sauvegarde avec `GestionFichiers`.
+- **ModeGraphique** ouvre une fenêtre SFML. Un `sf::Clock` décide quand avancer, ce qui permet de régler la vitesse sans bloquer la fenêtre.
+
+Les modes ne font qu'utiliser `Jeu`. La logique du jeu ne connaît rien de l'affichage, ce qui permet de la tester sans fenêtre et d'ajouter un autre mode sans y toucher.
+
+### Le main
+
+Le `main` lit les arguments, charge la grille, crée la `RegleConway` et le `Jeu`, puis crée le mode choisi dans un `std::unique_ptr<Mode>`. L'appel `mode->executer(jeu)` lance la bonne version grâce au polymorphisme.
+
+## Choix de conception
+
+- **Polymorphisme d'héritage** à trois endroits : les états, les règles et les modes. Pour ajouter une règle, un type de cellule ou un mode, on écrit une nouvelle classe fille sans modifier `Jeu` ni `Grille`.
+- **Singleton** pour `Vivante` et `Morte` : pas un objet par cellule, et une comparaison de grilles très simple.
+- **Encapsulation** : tous les attributs sont privés. Par exemple, `lignes` et `colonnes` n'ont que des getters, la taille d'une grille ne peut pas changer après sa création.
+- **Composition et agrégation** : `Jeu` possède sa `Grille`, qui possède ses `Cellule`. `Jeu` utilise la `Regle` sans la posséder.
+- **Exceptions** : les erreurs de fichier remontent jusqu'au `main` avec `ErreurFichier`.
+
+## Tests
+
+`./jeu_de_la_vie --test` lance la classe `Tests`. La fonction `testerIterations(depart, attendue, n)` crée un jeu à partir de la grille de départ, le fait avancer `n` fois et compare le résultat avec la grille attendue. Les grilles viennent de `exemples/` :
+
+- le clignotant après 1 itération doit donner `clignotant_1.txt` ;
+- le planeur après 4 itérations doit donner `planeur_4.txt`.
 
 ## Bonus 
 
