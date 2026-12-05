@@ -1,54 +1,58 @@
-#include <SFML/Graphics.hpp>
-#include <vector>
-#include <ctime>
-#include <cstdlib>
+#include "fichiers/GestionFichiers.h"
+#include "fichiers/ErreurFichier.h"
+#include "jeu/Jeu.h"
+#include "regles/RegleConway.h"
+#include "affichage/Mode.h"
+#include "affichage/ModeConsole.h"
+#include "affichage/ModeGraphique.h"
+#include <iostream>
+#include <memory>
+#include <string>
 
-const int cellSize = 10;
-const int gridWidth = 80;
-const int gridHeight = 80;
+using namespace jdv;
 
-std::vector<std::vector<int>> grid(gridWidth, std::vector<int>(gridHeight));
-
-void initializeGrid() {
-    std::srand(std::time(0));
-    for (int x = 0; x < gridWidth; ++x) {
-        for (int y = 0; y < gridHeight; ++y) {
-            grid[x][y] = std::rand() % 2;  // Randomly initialize cells as alive or dead
-        }
+int main(int argc, char* argv[]) {
+    std::string chemin;
+    if (argc >= 2) {
+        chemin = argv[1];
+    } else {
+        std::cout << "Chemin du fichier de depart (ex : exemples/planeur.txt) : ";
+        std::getline(std::cin, chemin);
     }
-}
 
-void renderGrid(sf::RenderWindow &window) {
-    int x, y;
-    
-    window.clear();
-    sf::RectangleShape cell(sf::Vector2f(cellSize - 1.0f, cellSize - 1.0f));
-    for (x = 0; x < gridWidth; ++x) {
-        for (y = 0; y < gridHeight; ++y) {
-            if (grid[x][y] == 1) {
-                cell.setPosition(x * cellSize, y * cellSize);
-                window.draw(cell);
-            }
-        }
-    }
-    window.display();
-}
+    try {
+        Grille depart = GestionFichiers::charger(chemin);
+        RegleConway regle;
+        Jeu jeu(depart, regle);
 
-int main() {
-    sf::RenderWindow window(sf::VideoMode(gridWidth * cellSize, gridHeight * cellSize), "Game of Life");
-    
-    initializeGrid();
-
-    while (window.isOpen()) {
-        sf::Event event;
-        while (window.pollEvent(event)) {
-            if (event.type == sf::Event::Closed)
-                window.close();
+        int choix = 0;
+        std::cout << "Choisissez le mode d'affichage (1 pour console, 2 pour graphique) : ";
+        std::cin >> choix;
+        if (choix != 1 && choix != 2) {
+            std::cerr << "Choix invalide : tapez 1 ou 2." << std::endl;
+            return 1;
         }
 
-        renderGrid(window);
+        int maxIterations = 0;
+        std::cout << "Nombre maximum d'iterations : ";
+        std::cin >> maxIterations;
+        if (maxIterations <= 0) {
+            std::cerr << "Le nombre d'iterations doit etre un entier superieur a 0." << std::endl;
+            return 1;
+        }
 
-        sf::sleep(sf::milliseconds(100));
+        std::unique_ptr<Mode> mode;
+        if (choix == 1) {
+            std::cout << "Le mode console n'est pas encore disponible." << std::endl;
+            return 0;
+        } else {
+            mode = std::make_unique<ModeGraphique>(maxIterations);
+        }
+
+        mode->executer(jeu);
+    } catch (const ErreurFichier& e) {
+        std::cerr << "Erreur de fichier : " << e.what() << std::endl;
+        return 1;
     }
 
     return 0;
