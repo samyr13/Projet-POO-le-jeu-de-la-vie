@@ -6,6 +6,7 @@
 #include "affichage/ModeConsole.h"
 #include "affichage/ModeGraphique.h"
 #include "tests/Tests.h"
+#include <filesystem>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -52,8 +53,8 @@ int main(int argc, char* argv[]) {
 
         std::unique_ptr<Mode> mode;
         if (choix == 1) {
-            std::cout << "Le mode console n'est pas encore disponible." << std::endl;
-            return 0;
+            std::string dossier = std::filesystem::path(chemin).stem().string() + "_out";
+            mode = std::make_unique<ModeConsole>(dossier, maxIterations);
         } else {
             mode = std::make_unique<ModeGraphique>(maxIterations);
         }
