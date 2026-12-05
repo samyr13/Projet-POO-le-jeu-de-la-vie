@@ -36,6 +36,11 @@ Grille GestionFichiers::charger(const std::string& chemin) {
         }
     }
 
+    int enTrop;
+    if (fichier >> enTrop) {
+        throw ErreurFichier("Trop de cellules dans le fichier : " + chemin);
+    }
+
     return grille;
 }
 
@@ -51,9 +56,9 @@ void GestionFichiers::sauvegarder(const Grille& grille, const std::string& chemi
         for (int j = 0; j < grille.getColonnes(); ++j) {
             if (grille.cellule(i, j).estVivant()) {
                 fichier << 1;
-                } else {
+            } else {
                 fichier << 0;
-                }
+            }
             if (j < grille.getColonnes() - 1) {
                 fichier << " ";
             }
