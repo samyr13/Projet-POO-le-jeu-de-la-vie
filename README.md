@@ -109,10 +109,11 @@ Le `main` lit les arguments, charge la grille, crée la `RegleConway` et le `Jeu
 
 ## Tests
 
-`./jeu_de_la_vie --test` lance la classe `Tests`. La fonction `testerIterations(depart, attendue, n)` crée un jeu à partir de la grille de départ, le fait avancer `n` fois et compare le résultat avec la grille attendue. Les grilles viennent de `exemples/` :
+`./jeu_de_la_vie --test` lance la classe `Tests`. Elle utilise la classe de tests unitaires vue dans la boucle 3 (`tests/UI_test.h`) : `test::printResult` affiche `[OK]` ou `[FAIL]` pour chaque test et compte les résultats. Trois choses sont vérifiées :
 
-- le clignotant après 1 itération doit donner `clignotant_1.txt` ;
-- le planeur après 4 itérations doit donner `planeur_4.txt`.
+- **la règle de Conway** : naissance avec 3 voisines, survie avec 2 ou 3, mort avec 1 ou 4 ;
+- **les états** : une `Vivante` ou une `Morte` renvoie le bon état suivant selon son nombre de voisines ;
+- **la grille à une itération t** : la fonction `testerIterations(depart, attendue, n)` crée un jeu à partir de la grille de départ, le fait avancer `n` fois et compare le résultat avec la grille attendue. Le clignotant après 1 itération doit donner `exemples/clignotant_1.txt`, le planeur après 4 itérations `exemples/planeur_4.txt`.
 
 ## Bonus 
 
