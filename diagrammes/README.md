@@ -88,6 +88,7 @@ classDiagram
         -std::string dossier
         +ModeConsole(std::string dossier, int maxIterations)
         +executer(Jeu& jeu)
+        -afficherGrille(const Grille& grille, int generation)
     }
     class ModeGraphique {
         -sf::RenderWindow fenetre
@@ -192,7 +193,7 @@ flowchart TD
 
     subgraph console["Mode console"]
         dossier["Créer le dossier #lt;nom#gt;_out"]
-        sauver["Sauvegarder la génération<br/>dans un fichier"]
+        sauver["Afficher la génération et la<br/>sauvegarder dans un fichier"]
         avancerC["jeu.avancer()"]
         finC{"Grille stable ou<br/>maximum atteint ?"}
     end
