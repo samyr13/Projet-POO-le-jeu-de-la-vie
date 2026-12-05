@@ -5,6 +5,7 @@
 #include "affichage/Mode.h"
 #include "affichage/ModeConsole.h"
 #include "affichage/ModeGraphique.h"
+#include "tests/Tests.h"
 #include <iostream>
 #include <memory>
 #include <string>
@@ -12,6 +13,14 @@
 using namespace jdv;
 
 int main(int argc, char* argv[]) {
+    if (argc >= 2 && std::string(argv[1]) == "--test") {
+        if (Tests::lancerTests()) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
     std::string chemin;
     if (argc >= 2) {
         chemin = argv[1];
