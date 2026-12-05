@@ -180,14 +180,14 @@ classDiagram
 ```mermaid
 flowchart TD
     debut(["Début"])
-    lancer["L'utilisateur lance<br/>./jeu_de_la_vie fichier.txt [-n N] [--fenetre]"]
-    argsOk{"Arguments valides ?"}
-    usage["Afficher le message d'utilisation"]
+    lancer["L'utilisateur lance<br/>./jeu_de_la_vie [fichier.txt]"]
+    argsOk{"Fichier donné<br/>en argument ?"}
+    usage["Demander le chemin du fichier"]
     charger["Charger le fichier<br/>(GestionFichiers::charger)"]
     fichierOk{"Fichier valide ?"}
-    erreur["Afficher l'erreur<br/>(ErreurFichier::what)"]
-    creer["Créer la Grille, la RegleConway et le Jeu"]
-    modeChoix{"Option --fenetre ?"}
+    erreur["Afficher l'erreur<br/>(fichier ou choix invalide)"]
+    creer["Créer la Grille, la RegleConway et le Jeu,<br/>puis demander le mode et le nombre d'itérations"]
+    modeChoix{"Mode choisi ?"}
     fin(["Fin"])
 
     subgraph console["Mode console"]
@@ -207,17 +207,18 @@ flowchart TD
     end
 
     debut --> lancer --> argsOk
-    argsOk -->|"non"| usage --> fin
+    argsOk -->|"non"| usage --> charger
     argsOk -->|"oui"| charger --> fichierOk
     fichierOk -->|"non"| erreur --> fin
     fichierOk -->|"oui"| creer --> modeChoix
+    modeChoix -->|"choix invalide"| erreur
 
-    modeChoix -->|"non"| dossier
+    modeChoix -->|"1 : console"| dossier
     dossier --> sauver --> avancerC --> finC
     finC -->|"non"| sauver
     finC -->|"oui"| fin
 
-    modeChoix -->|"oui"| ouvrir
+    modeChoix -->|"2 : graphique"| ouvrir
     ouvrir --> evts --> ferme
     ferme -->|"oui"| fin
     ferme -->|"non"| delai
@@ -231,9 +232,9 @@ flowchart TD
     classDef mode fill:#ffe6cc,stroke:#d79b00,color:#000000
     classDef borne fill:#000000,stroke:#000000,color:#ffffff
 
-    class lancer,charger,creer,avancerC,avancerG action
+    class lancer,usage,charger,creer,avancerC,avancerG action
     class argsOk,fichierOk,modeChoix,finC,ferme,delai choix
-    class usage,erreur sortie
+    class erreur sortie
     class dossier,sauver,ouvrir,evts,dessiner mode
     class debut,fin borne
 ```
