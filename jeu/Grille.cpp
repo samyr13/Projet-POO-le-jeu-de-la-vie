@@ -21,7 +21,7 @@ Cellule& Grille::cellule(int l, int c) {
     return cellules[l][c];
 }
 const Cellule& Grille::cellule(int l, int c) const {
-    return cellules[l][c]; //ajouter pour permettre la lecture de cellules dans une grille constante
+    return cellules[l][c]; 
 }
 
 
