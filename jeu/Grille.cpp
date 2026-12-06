@@ -37,6 +37,10 @@ int Grille::compterVoisinesVivantes(int l, int c) const {
             if (i == 0 && j == 0) continue; 
             int voisinLigne = l + i;
             int voisinColonne = c + j;
+            if (torique) {
+                voisinLigne = (voisinLigne + lignes) % lignes;
+                voisinColonne = (voisinColonne + colonnes) % colonnes;
+            }
             if (voisinLigne >= 0 && voisinLigne < lignes && voisinColonne >= 0 && voisinColonne < colonnes) {
                 if (cellules[voisinLigne][voisinColonne].estVivant()) {
                     ++compte;
