@@ -8,10 +8,17 @@ class Cellule {
 private:
     const Etat* etat;
 public:
+    // Constructeur
     Cellule(const Etat& etatInitial);
-    bool estVivant() const;
+
+    // Getters
     const Etat& getEtat() const;
+
+    // Setters
     void changerEtat(const Etat& nouvelEtat);
+
+    // Autres methodes
+    bool estVivant() const;
 };
 
 }

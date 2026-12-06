@@ -11,10 +11,17 @@ private:
     std::vector<std::vector<Cellule>> cellules;
     bool torique;
 public:
+    // Constructeur
     Grille(int lignes, int colonnes);
+
+    // Getters
     int getLignes() const;
     int getColonnes() const;
+
+    // Setters
     void setTorique(bool torique);
+
+    // Autres methodes
     Cellule& cellule(int l, int c);
     const Cellule& cellule(int l, int c) const; 
     int compterVoisinesVivantes(int l, int c) const;
