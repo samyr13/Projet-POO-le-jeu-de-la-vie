@@ -32,6 +32,14 @@ int main(int argc, char* argv[]) {
 
     try {
         Grille depart = GestionFichiers::charger(chemin);
+
+        std::string reponse;
+        std::cout << "Grille torique ? (o/n) : ";
+        std::cin >> reponse;
+        if (reponse == "o") {
+            depart.setTorique(true);
+        }
+
         RegleConway regle;
         Jeu jeu(depart, regle);
 
