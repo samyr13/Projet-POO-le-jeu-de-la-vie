@@ -26,7 +26,7 @@ const Cellule& Grille::cellule(int l, int c) const {
 
 
 int Grille::compterVoisinesVivantes(int l, int c) const {
-    int count = 0;
+    int compte = 0;
     for (int i = -1; i <= 1; ++i) {
         for (int j = -1; j <= 1; ++j) {
             if (i == 0 && j == 0) continue; 
@@ -34,12 +34,12 @@ int Grille::compterVoisinesVivantes(int l, int c) const {
             int voisinColonne = c + j;
             if (voisinLigne >= 0 && voisinLigne < lignes && voisinColonne >= 0 && voisinColonne < colonnes) {
                 if (cellules[voisinLigne][voisinColonne].estVivant()) {
-                    ++count;
+                    ++compte;
                 }
             }
         }
     }
-    return count;
+    return compte;
 }
 
 bool Grille::operator==(const Grille& autre) const {
