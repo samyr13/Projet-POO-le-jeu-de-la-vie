@@ -14,6 +14,12 @@ void ModeGraphique::executer(Jeu& jeu) {
     sf::err().rdbuf(ancienneSortie);
     fenetre.setFramerateLimit(60);
 
+    // On place la fenetre au milieu de l'ecran
+    sf::VideoMode ecran = sf::VideoMode::getDesktopMode();
+    int x = (static_cast<int>(ecran.width) - 800) / 2;
+    int y = (static_cast<int>(ecran.height) - 600) / 2;
+    fenetre.setPosition(sf::Vector2i(x, y));
+
     sf::Clock horloge;
     int iteration = 0;
     bool fini = false;
