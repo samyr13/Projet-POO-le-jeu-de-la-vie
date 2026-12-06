@@ -10,7 +10,7 @@ private:
 sf::Time delai;
 sf::RenderWindow fenetre;
 public:
-explicit ModeGraphique(int maxIterations);
+ModeGraphique(int maxIterations, int millisecondes);
 void executer(Jeu& jeu) override;
 };
 }
