@@ -57,6 +57,23 @@ bool Tests::lancerTests() {
         test::printResult(false, std::string("Chargement des fichiers de test : ") + e.what());
     }
 
+    std::cout << std::endl << "-- Grille torique --" << std::endl;
+    Grille coin(5, 5);
+    coin.cellule(4, 4).changerEtat(Vivante::instance());
+    coin.cellule(0, 4).changerEtat(Vivante::instance());
+    coin.cellule(4, 0).changerEtat(Vivante::instance());
+    test::printResult(coin.compterVoisinesVivantes(0, 0) == 0, "Coin d'une grille normale : 0 voisine");
+    coin.setTorique(true);
+    test::printResult(coin.compterVoisinesVivantes(0, 0) == 3, "Coin d'une grille torique : 3 voisines de l'autre cote");
+
+    try {
+        Grille planeurTorique = GestionFichiers::charger("exemples/planeur.txt");
+        planeurTorique.setTorique(true);
+        test::printResult(testerIterations(planeurTorique, planeurTorique, 60), "Planeur torique revenu au depart apres 60 iterations");
+    } catch (const std::exception& e) {
+        test::printResult(false, std::string("Chargement des fichiers de test : ") + e.what());
+    }
+
     std::cout << std::endl << "===== Resultats =====" << std::endl;
     std::cout << "Tests OK   : " << test::tests_reussis << std::endl;
     std::cout << "Tests FAIL : " << test::tests_rates << std::endl;
