@@ -21,10 +21,13 @@ flowchart TD
     Etat["Etat"]
     Vivante["Vivante"]
     Morte["Morte"]
+    Tests["Tests"]
 
     main -->|"étape 1 : charge le fichier"| GF
     main -->|"étape 2 : crée"| Jeu
     main -->|"étape 3 : lance"| Mode
+    main -->|"si --test : lance"| Tests
+    Tests -.->|"teste"| Jeu
 
     MC -->|"est un"| Mode
     MG -->|"est un"| Mode
@@ -50,6 +53,7 @@ flowchart TD
     classDef regles fill:#d5e8d4,stroke:#82b366,color:#000000
     classDef grille fill:#fff2cc,stroke:#d6b656,color:#000000
     classDef etats fill:#dae8fc,stroke:#6c8ebf,color:#000000
+    classDef tests fill:#e1d5e7,stroke:#9673a6,color:#000000
 
     class main depart
     class GF,EF fichiers
@@ -58,6 +62,7 @@ flowchart TD
     class Regle,RC regles
     class Grille,Cellule grille
     class Etat,Vivante,Morte etats
+    class Tests tests
 ```
 
 ## 2. Détail des classes
@@ -81,7 +86,7 @@ classDiagram
     class Mode {
         <<abstract>>
         #int maxIterations
-        #Mode(int maxIterations)
+        +Mode(int maxIterations)
         +executer(Jeu& jeu)*
     }
     class ModeConsole {
@@ -156,6 +161,11 @@ classDiagram
         +survie(int voisines) bool
     }
 
+    class Tests {
+        +testerIterations(const Grille& depart, const Grille& attendue, int n)$ bool
+        +lancerTests()$ bool
+    }
+
     runtime_error <|-- ErreurFichier
     Mode <|-- ModeConsole
     Mode <|-- ModeGraphique
@@ -174,6 +184,8 @@ classDiagram
     ModeConsole ..> Jeu : fait avancer
     ModeGraphique ..> Jeu : fait avancer
     ModeConsole ..> GestionFichiers : utilise
+    Tests ..> Jeu : teste
+    Tests ..> GestionFichiers : charge les grilles
 ```
 
 ## 3. Diagramme d'activité
@@ -181,7 +193,10 @@ classDiagram
 ```mermaid
 flowchart TD
     debut(["Début"])
-    lancer["L'utilisateur lance<br/>./jeu_de_la_vie [fichier.txt]"]
+    lancer["L'utilisateur lance<br/>./jeu_de_la_vie [fichier.txt | --test]"]
+    testOk{"Argument<br/>--test ?"}
+    tests["Lancer les tests unitaires<br/>(Tests::lancerTests)"]
+    finTests(["Fin"])
     argsOk{"Fichier donné<br/>en argument ?"}
     usage["Demander le chemin du fichier"]
     charger["Charger le fichier<br/>(GestionFichiers::charger)"]
@@ -207,7 +222,9 @@ flowchart TD
         dessiner["Dessiner la grille"]
     end
 
-    debut --> lancer --> argsOk
+    debut --> lancer --> testOk
+    testOk -->|"oui"| tests --> finTests
+    testOk -->|"non"| argsOk
     argsOk -->|"non"| usage --> charger
     argsOk -->|"oui"| charger --> fichierOk
     fichierOk -->|"non"| erreur --> fin
@@ -233,11 +250,11 @@ flowchart TD
     classDef mode fill:#ffe6cc,stroke:#d79b00,color:#000000
     classDef borne fill:#000000,stroke:#000000,color:#ffffff
 
-    class lancer,usage,charger,creer,avancerC,avancerG action
-    class argsOk,fichierOk,modeChoix,finC,ferme,delai choix
+    class lancer,tests,usage,charger,creer,avancerC,avancerG action
+    class testOk,argsOk,fichierOk,modeChoix,finC,ferme,delai choix
     class erreur sortie
     class dossier,sauver,ouvrir,evts,dessiner mode
-    class debut,fin borne
+    class debut,fin,finTests borne
 ```
 
 ## 4. Diagramme de séquence
