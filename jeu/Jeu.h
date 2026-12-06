@@ -12,10 +12,15 @@ private:
     int generation;
 
 public:
-    Jeu(const Grille& depart, const Regle& regle); 
-    bool avancer();
+    // Constructeur
+    Jeu(const Grille& depart, const Regle& regle);
+
+    // Getters
     const Grille& getGrille() const;
     int getGeneration() const;
+
+    // Autres methodes
+    bool avancer();
 };
 
 }
