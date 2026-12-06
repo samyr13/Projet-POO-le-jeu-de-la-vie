@@ -7,7 +7,8 @@ namespace jdv {
 Grille::Grille(int lignes, int colonnes) 
     : lignes(lignes), 
       colonnes(colonnes), 
-      cellules(lignes, std::vector<Cellule>(colonnes, Cellule(Morte::instance()))) {} 
+      cellules(lignes, std::vector<Cellule>(colonnes, Cellule(Morte::instance()))),
+      torique(false) {}
 
 int Grille::getLignes() const {
     return lignes;
@@ -15,6 +16,10 @@ int Grille::getLignes() const {
 
 int Grille::getColonnes() const {
     return colonnes;
+}
+
+void Grille::setTorique(bool torique) {
+    this->torique = torique;
 }
 
 Cellule& Grille::cellule(int l, int c) {
