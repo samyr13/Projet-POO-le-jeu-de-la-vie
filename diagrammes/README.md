@@ -298,6 +298,4 @@ sequenceDiagram
             Mo->>Mo: dessiner la grille
         end
     end
-
-    Note over Main,R: Le polymorphisme agit sur suivant(n, regle). Etat est en réalité un Vivante ou un Morte, et c'est sa méthode qui s'exécute. Même chose pour Regle (RegleConway) et Mode (console ou graphique).
 ```
