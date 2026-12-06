@@ -1,4 +1,6 @@
-# Diagrammes UML
+# Livrable 1 - Conception
+
+Ce dossier contient le livrable 1 du projet : le diagramme de classes, le diagramme d'activité, le diagramme de séquence et notre environnement de développement (partie 5).
 
 Les fichiers `.drawio` sont les sources (à ouvrir avec draw.io).
 Les diagrammes ci-dessous en sont la copie en Mermaid, pour qu'ils s'affichent directement sur GitHub.
@@ -301,3 +303,25 @@ sequenceDiagram
         end
     end
 ```
+
+## 5. Environnement de développement
+
+On code sur Windows avec VS Code, et on compile dans WSL (le sous-système Linux de Windows) avec Debian 11. Comme ça on a le même environnement Linux que celui prévu par le sujet, et la fenêtre SFML s'affiche quand même sous Windows.
+
+- langage : C++17, avec la bibliothèque standard (STL) ;
+- compilateur : g++ 10.2 ;
+- compilation : un `Makefile` (`make` pour compiler, `make clean` pour tout supprimer), avec les options `-std=c++17 -Wall -Wextra` ;
+- interface graphique : SFML 2.5, installée avec `sudo apt-get install libsfml-dev` ;
+- tests : la classe de tests unitaires de la boucle 3 ;
+- diagrammes : draw.io, et Mermaid pour l'affichage sur GitHub ;
+- versions : Git, avec un dépôt privé sur GitHub.
+
+Pour vérifier que tout marche :
+
+```bash
+make
+./jeu_de_la_vie --test
+./jeu_de_la_vie exemples/planeur.txt
+```
+
+Les tests doivent tous afficher `[OK]`, puis le programme se lance en mode console ou graphique.
