@@ -40,7 +40,7 @@ make
 ./jeu_de_la_vie exemples/planeur.txt
 ```
 
-Le programme pose ensuite trois questions : si on veut une grille torique (o/n), quel mode on veut (1 pour la console, 2 pour le graphique) et le nombre maximum d'itérations. Si on ne met pas de fichier dans la commande, il demande le chemin au début.
+Le programme pose ensuite plusieurs questions : si on veut une grille torique (o/n), quel mode on veut (1 pour la console, 2 pour le graphique) et le nombre maximum d'itérations. En mode graphique, il demande aussi le délai entre deux générations, en millisecondes. Si on ne met pas de fichier dans la commande, il demande le chemin au début.
 
 Pour les tests unitaires :
 ```bash
@@ -51,7 +51,7 @@ Pour les tests unitaires :
 
 En mode console, chaque génération s'affiche dans le terminal (`#` pour une cellule vivante, `.` pour une morte) et elle est aussi enregistrée dans un fichier, au même format que le fichier de départ. Les fichiers vont dans un dossier qui porte le nom du fichier de départ suivi de `_out`, par exemple `planeur_out/generation_0.txt`, `generation_1.txt`, etc.
 
-En mode graphique, la grille s'affiche dans une fenêtre et la simulation se lance toute seule. On accélère avec la flèche du haut et on ralentit avec celle du bas. À la fin, la fenêtre reste ouverte sur la dernière génération jusqu'à ce qu'on la ferme.
+En mode graphique, la grille s'affiche dans une fenêtre et la simulation se lance toute seule, avec le délai choisi au lancement entre deux générations. À la fin, la fenêtre reste ouverte sur la dernière génération jusqu'à ce qu'on la ferme.
 
 ## Organisation du code
 
@@ -97,7 +97,7 @@ Si le fichier n'existe pas ou qu'il est mal écrit (mauvaises dimensions, autre 
 
 `ModeConsole` crée le dossier `_out`, puis à chaque génération il affiche la grille et la sauvegarde avec `GestionFichiers`.
 
-`ModeGraphique` ouvre une fenêtre SFML. On utilise un `sf::Clock` pour savoir quand passer à la génération suivante, comme ça on peut changer la vitesse sans bloquer la fenêtre.
+`ModeGraphique` ouvre une fenêtre SFML. Le délai demandé dans le terminal est passé à son constructeur. On utilise un `sf::Clock` pour savoir quand passer à la génération suivante, comme ça la fenêtre ne se bloque pas pendant l'attente.
 
 ### Le main
 
