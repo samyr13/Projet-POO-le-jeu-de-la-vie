@@ -1,5 +1,6 @@
 #include "affichage/ModeGraphique.h"
 #include "jeu/Jeu.h"
+#include "etats/Etat.h"
 #include <SFML/Graphics.hpp>
 
 namespace jdv {
@@ -50,14 +51,29 @@ void ModeGraphique::executer(Jeu& jeu) {
         float largeurCellule = static_cast<float>(fenetre.getSize().x) / colonnes;
         float hauteurCellule = static_cast<float>(fenetre.getSize().y) / lignes;
 
-        sf::RectangleShape cellule(sf::Vector2f(largeurCellule - 1.0f, hauteurCellule - 1.0f));
-        cellule.setFillColor(sf::Color::Black);
+        sf::RectangleShape carre(sf::Vector2f(largeurCellule - 1.0f, hauteurCellule - 1.0f));
 
+        // Vivante en noir, obstacle vivant en rouge, obstacle mort en gris.
+        // Une cellule morte n'est pas dessinee : elle reste blanche.
         for (int i = 0; i < lignes; ++i) {
             for (int j = 0; j < colonnes; ++j) {
-                if (grille.cellule(i, j).estVivant()) {
-                    cellule.setPosition(j * largeurCellule, i * hauteurCellule);
-                    fenetre.draw(cellule);
+                const Cellule& cellule = grille.cellule(i, j);
+                bool aDessiner = true;
+                if (cellule.getEtat().estObstacle()) {
+                    if (cellule.estVivant()) {
+                        carre.setFillColor(sf::Color::Red);
+                    } else {
+                        carre.setFillColor(sf::Color(150, 150, 150));
+                    }
+                } else if (cellule.estVivant()) {
+                    carre.setFillColor(sf::Color::Black);
+                } else {
+                    aDessiner = false;
+                }
+
+                if (aDessiner) {
+                    carre.setPosition(j * largeurCellule, i * hauteurCellule);
+                    fenetre.draw(carre);
                 }
             }
         }

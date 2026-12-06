@@ -2,6 +2,7 @@
 #include "fichiers/GestionFichiers.h"
 #include "fichiers/ErreurFichier.h"
 #include "jeu/Jeu.h"
+#include "etats/Etat.h"
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -36,7 +37,14 @@ void ModeConsole::afficherGrille(const Grille& grille, int generation) const {
     std::cout << "Generation " << generation << " :" << std::endl;
     for (int i = 0; i < grille.getLignes(); ++i) {
         for (int j = 0; j < grille.getColonnes(); ++j) {
-            if (grille.cellule(i, j).estVivant()) {
+            const Cellule& cellule = grille.cellule(i, j);
+            if (cellule.getEtat().estObstacle()) {
+                if (cellule.estVivant()) {
+                    std::cout << "@ ";
+                } else {
+                    std::cout << "x ";
+                }
+            } else if (cellule.estVivant()) {
                 std::cout << "# ";
             } else {
                 std::cout << ". ";
