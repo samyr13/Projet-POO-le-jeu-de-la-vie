@@ -4,6 +4,8 @@
 #include "regles/RegleConway.h"
 #include "etats/Vivante.h"
 #include "etats/Morte.h"
+#include "etats/ObstacleVivant.h"
+#include "etats/ObstacleMort.h"
 #include "fichiers/GestionFichiers.h"
 #include <iostream>
 
@@ -70,6 +72,24 @@ bool Tests::lancerTests() {
         Grille planeurTorique = GestionFichiers::charger("exemples/planeur.txt");
         planeurTorique.setTorique(true);
         test::printResult(testerIterations(planeurTorique, planeurTorique, 60), "Planeur torique revenu au depart apres 60 iterations");
+    } catch (const std::exception& e) {
+        test::printResult(false, std::string("Chargement des fichiers de test : ") + e.what());
+    }
+
+    std::cout << std::endl << "-- Cellules obstacles --" << std::endl;
+    test::printResult(&ObstacleVivant::instance().suivant(0, regle) == &ObstacleVivant::instance(), "Obstacle vivant isole reste vivant");
+    test::printResult(&ObstacleMort::instance().suivant(3, regle) == &ObstacleMort::instance(), "Obstacle mort avec 3 voisines reste mort");
+
+    Grille voisinage(3, 3);
+    voisinage.cellule(0, 0).changerEtat(Vivante::instance());
+    voisinage.cellule(0, 1).changerEtat(Vivante::instance());
+    voisinage.cellule(0, 2).changerEtat(ObstacleVivant::instance());
+    test::printResult(voisinage.compterVoisinesVivantes(1, 1) == 3, "Un obstacle vivant compte comme une voisine vivante");
+
+    try {
+        Grille obstacles = GestionFichiers::charger("exemples/obstacles.txt");
+        Grille obstaclesAttendu = GestionFichiers::charger("exemples/obstacles_1.txt");
+        test::printResult(testerIterations(obstacles, obstaclesAttendu, 1), "Grille avec obstacles apres 1 iteration");
     } catch (const std::exception& e) {
         test::printResult(false, std::string("Chargement des fichiers de test : ") + e.what());
     }
