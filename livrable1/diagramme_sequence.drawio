@@ -94,7 +94,7 @@
             <mxPoint x="915" y="460" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m10" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=8;" value="etat (Vivante ou Morte)">
+        <mxCell id="m10" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=8;" value="etat (Vivante, Morte ou obstacle)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="915" y="490" as="sourcePoint" />
             <mxPoint x="585" y="490" as="targetPoint" />
@@ -106,7 +106,7 @@
             <mxPoint x="1080" y="530" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m12" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="survie(n) ou naissance(n)">
+        <mxCell id="m12" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" value="survie(n) ou naissance(n)&lt;br&gt;(un obstacle ne demande rien)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1080" y="560" as="sourcePoint" />
             <mxPoint x="1245" y="560" as="targetPoint" />
