@@ -14,7 +14,7 @@ La simulation s'arrête quand plus rien ne bouge ou quand on a atteint le nombre
 
 ## Le fichier de départ
 
-On donne au programme un fichier texte. La première ligne contient le nombre de lignes puis le nombre de colonnes, ensuite vient la grille avec des 0 pour les cellules mortes et des 1 pour les vivantes :
+On donne au programme un fichier texte. La première ligne contient le nombre de lignes puis le nombre de colonnes, ensuite vient la grille avec des 0 pour les cellules mortes et des 1 pour les vivantes. Pour le bonus des obstacles, on peut aussi mettre 2 pour un obstacle mort et 3 pour un obstacle vivant :
 
 ```
 5 10
@@ -25,7 +25,7 @@ On donne au programme un fichier texte. La première ligne contient le nombre de
 0 0 0 0 0 0 0 0 0 0
 ```
 
-Il y a quelques grilles toutes prêtes dans `exemples/` : `planeur.txt`, `clignotant.txt` et `bloc.txt`.
+Il y a quelques grilles toutes prêtes dans `exemples/` : `planeur.txt`, `clignotant.txt`, `bloc.txt` et `obstacles.txt`.
 
 ## Compiler et lancer
 
@@ -49,14 +49,14 @@ Pour les tests unitaires :
 
 ## Les deux modes
 
-En mode console, chaque génération s'affiche dans le terminal (`#` pour une cellule vivante, `.` pour une morte) et elle est aussi enregistrée dans un fichier, au même format que le fichier de départ. Les fichiers vont dans un dossier qui porte le nom du fichier de départ suivi de `_out`, par exemple `planeur_out/generation_0.txt`, `generation_1.txt`, etc.
+En mode console, chaque génération s'affiche dans le terminal (`#` pour une cellule vivante, `.` pour une morte, `@` pour un obstacle vivant et `x` pour un obstacle mort) et elle est aussi enregistrée dans un fichier, au même format que le fichier de départ. Les fichiers vont dans un dossier qui porte le nom du fichier de départ suivi de `_out`, par exemple `planeur_out/generation_0.txt`, `generation_1.txt`, etc.
 
-En mode graphique, la grille s'affiche dans une fenêtre et la simulation se lance toute seule, avec le délai choisi au lancement entre deux générations. À la fin, la fenêtre reste ouverte sur la dernière génération jusqu'à ce qu'on la ferme.
+En mode graphique, la grille s'affiche dans une fenêtre (cellules vivantes en noir, obstacles vivants en rouge, obstacles morts en gris) et la simulation se lance toute seule, avec le délai choisi au lancement entre deux générations. À la fin, la fenêtre reste ouverte sur la dernière génération jusqu'à ce qu'on la ferme.
 
 ## Organisation du code
 
 ```
-etats/        Etat (interface), Vivante, Morte
+etats/        Etat (classe abstraite), Vivante, Morte, ObstacleVivant, ObstacleMort
 regles/       Regle (interface), RegleConway
 jeu/          Cellule, Grille, Jeu
 fichiers/     GestionFichiers, ErreurFichier
@@ -77,7 +77,7 @@ On a séparé le programme en trois parties : la logique du jeu, les fichiers et
 
 Une `Cellule` ne stocke pas un booléen mais un pointeur vers son état. Quand il faut savoir ce qu'elle devient, c'est son état qui décide.
 
-`Etat` est une interface avec deux méthodes, `estVivant()` et `suivant(voisines, regle)`. Elle est implémentée par `Vivante` et `Morte`. Ce sont des singletons : il n'y a qu'un seul objet `Vivante` et un seul objet `Morte` dans tout le programme, et toutes les cellules pointent vers l'un ou l'autre. Pour être sûr qu'on ne puisse pas en créer d'autres, le constructeur est privé et la copie est supprimée.
+`Etat` est une classe abstraite avec deux méthodes virtuelles pures, `estVivant()` et `suivant(voisines, regle)`, et une méthode `estObstacle()` qui renvoie `false` par défaut. Elle a quatre classes filles : `Vivante`, `Morte`, et les deux obstacles du bonus. Ce sont des singletons : il n'y a qu'un seul objet de chaque dans tout le programme, et toutes les cellules pointent vers l'un d'eux. Pour être sûr qu'on ne puisse pas en créer d'autres, le constructeur est privé et la copie est supprimée.
 
 `Regle` est aussi une interface, avec `naissance(voisines)` et `survie(voisines)`. `RegleConway` contient les règles classiques. Une cellule vivante demande à la règle si elle survit, une cellule morte si elle naît.
 
@@ -89,7 +89,7 @@ Une `Cellule` ne stocke pas un booléen mais un pointeur vers son état. Quand i
 
 `GestionFichiers` a deux méthodes statiques : `charger` lit un fichier et renvoie une `Grille`, `sauvegarder` fait l'inverse.
 
-Si le fichier n'existe pas ou qu'il est mal écrit (mauvaises dimensions, autre chose que 0 ou 1, cellules en trop ou en moins), on lance une `ErreurFichier`, qui hérite de `std::runtime_error`. Elle est attrapée dans le `main`, qui affiche le message au lieu de planter.
+Si le fichier n'existe pas ou qu'il est mal écrit (mauvaises dimensions, autre chose que 0, 1, 2 ou 3, cellules en trop ou en moins), on lance une `ErreurFichier`, qui hérite de `std::runtime_error`. Elle est attrapée dans le `main`, qui affiche le message au lieu de planter.
 
 ### L'affichage
 
@@ -107,7 +107,7 @@ Le `main` lit les arguments, charge la grille, crée la `RegleConway` et le `Jeu
 
 On utilise le polymorphisme à trois endroits : les états, les règles et les modes. Si on veut ajouter une règle, un type de cellule ou un mode, il suffit d'écrire une nouvelle classe fille, sans toucher à `Jeu` ni à `Grille`.
 
-On a choisi le singleton pour `Vivante` et `Morte` pour ne pas créer un objet par cellule, et parce que ça rend la comparaison des grilles très simple.
+On a choisi le singleton pour les états pour ne pas créer un objet par cellule, et parce que ça rend la comparaison des grilles très simple.
 
 Tous les attributs sont privés. Par exemple, `lignes` et `colonnes` ont des getters mais pas de setters, donc la taille d'une grille ne peut plus changer une fois qu'elle est créée.
 
@@ -122,19 +122,18 @@ On vérifie :
 - la règle de Conway : une cellule naît avec 3 voisines, survit avec 2 ou 3, meurt avec 1 ou 4 ;
 - les états : `Vivante` et `Morte` renvoient le bon état suivant ;
 - la grille à une itération t, avec `testerIterations(depart, attendue, n)` qui fait avancer un jeu `n` fois et compare le résultat avec la grille attendue. Le clignotant après 1 itération doit donner `exemples/clignotant_1.txt`, et le planeur après 4 itérations `exemples/planeur_4.txt` ;
-- la grille torique : le coin de la grille voit bien les cellules du coin opposé, et sur une grille 15×15 le planeur revient à sa place au bout de 60 itérations.
+- la grille torique : le coin de la grille voit bien les cellules du coin opposé, et sur une grille 15×15 le planeur revient à sa place au bout de 60 itérations ;
+- les obstacles : ils restent dans le même état quelles que soient leurs voisines, un obstacle vivant compte comme une voisine vivante, et `exemples/obstacles.txt` après 1 itération doit donner `exemples/obstacles_1.txt`.
 
 ## Bonus
 
-Fait :
+On a fait deux bonus.
 
 - la grille torique. Les bords opposés se touchent, un peu comme sur un donut. `setTorique(true)` ne change que le calcul des voisines : une coordonnée qui sort de la grille est ramenée de l'autre côté avec `(position + taille) % taille`.
 
-Pas encore fait :
+- les cellules obstacles, qui ne changent jamais d'état. Ce sont deux nouvelles classes filles d'`Etat`, `ObstacleVivant` et `ObstacleMort`, dont la méthode `suivant` se renvoie elle-même. Un obstacle vivant compte quand même comme une voisine vivante, et un obstacle mort empêche une naissance à sa place. On n'a pas eu à modifier `Jeu` ni `Grille` : il a suffi d'ajouter les deux classes, puis de gérer les valeurs 2 et 3 dans les fichiers et leur affichage.
 
-- les cellules obstacles, qui ne changent jamais d'état ;
-- l'ajout de motifs au clavier pendant la simulation ;
-- le calcul des générations en parallèle.
+On n'a pas fait l'ajout de motifs au clavier ni le calcul des générations en parallèle.
 
 ## Auteurs
 

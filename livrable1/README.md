@@ -23,6 +23,8 @@ flowchart TD
     Etat["Etat"]
     Vivante["Vivante"]
     Morte["Morte"]
+    OV["ObstacleVivant"]
+    OM["ObstacleMort"]
     Tests["Tests"]
 
     main -->|"étape 1 : charge le fichier"| GF
@@ -46,6 +48,8 @@ flowchart TD
     Cellule -->|"pointe vers"| Etat
     Vivante -->|"est un"| Etat
     Morte -->|"est un"| Etat
+    OV -->|"est un"| Etat
+    OM -->|"est un"| Etat
     Etat -.->|"demande à"| Regle
 
     classDef depart fill:#ffffff,stroke:#333333,stroke-dasharray:5 5,color:#000000
@@ -63,7 +67,7 @@ flowchart TD
     class Jeu jeu
     class Regle,RC regles
     class Grille,Cellule grille
-    class Etat,Vivante,Morte etats
+    class Etat,Vivante,Morte,OV,OM etats
     class Tests tests
 ```
 
@@ -138,8 +142,9 @@ classDiagram
     }
 
     class Etat {
-        <<interface>>
+        <<abstract>>
         +estVivant() bool*
+        +estObstacle() bool
         +suivant(int voisines, const Regle& regle) const Etat&*
     }
     class Vivante {
@@ -152,6 +157,20 @@ classDiagram
         -Morte()
         +instance()$ const Morte&
         +estVivant() bool
+        +suivant(int voisines, const Regle& regle) const Etat&
+    }
+    class ObstacleVivant {
+        -ObstacleVivant()
+        +instance()$ const ObstacleVivant&
+        +estVivant() bool
+        +estObstacle() bool
+        +suivant(int voisines, const Regle& regle) const Etat&
+    }
+    class ObstacleMort {
+        -ObstacleMort()
+        +instance()$ const ObstacleMort&
+        +estVivant() bool
+        +estObstacle() bool
         +suivant(int voisines, const Regle& regle) const Etat&
     }
 
@@ -173,8 +192,10 @@ classDiagram
     runtime_error <|-- ErreurFichier
     Mode <|-- ModeConsole
     Mode <|-- ModeGraphique
-    Etat <|.. Vivante
-    Etat <|.. Morte
+    Etat <|-- Vivante
+    Etat <|-- Morte
+    Etat <|-- ObstacleVivant
+    Etat <|-- ObstacleMort
     Regle <|.. RegleConway
 
     Jeu "1" *-- "1" Grille
@@ -286,9 +307,9 @@ sequenceDiagram
             G->>C: estVivant() ×8 voisines
             G-->>J: n
             J->>C: getEtat()
-            C-->>J: etat (Vivante ou Morte)
+            C-->>J: etat (Vivante, Morte ou obstacle)
             J->>E: suivant(n, regle)
-            E->>R: survie(n) ou naissance(n)
+            E->>R: survie(n) ou naissance(n) (un obstacle ne demande rien)
             R-->>E: vrai / faux
             E-->>J: état suivant
             J->>C: changerEtat(état suivant) dans la grille suivante
