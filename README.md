@@ -1,20 +1,20 @@
-# Jeu de la vie – Projet POO
+# Jeu de la vie - Projet POO
 
-Projet de C++ réalisé en binôme dans le cadre du bloc Programmation Orientée Objet (CPI A2, CESI).
-Le but est de coder le jeu de la vie de John Conway en C++ en s'appuyant au maximum sur la POO : classes, héritage, polymorphisme, principes SOLID… L'affichage graphique se fait avec SFML.
+Projet C++ fait en binôme pour le bloc Programmation Orientée Objet (CPI A2, CESI).
+On devait coder le jeu de la vie de Conway en utilisant le plus possible la POO (classes, héritage, polymorphisme, SOLID). La partie graphique est faite avec SFML.
 
 ## Le principe
 
-On a une grille 2D de cellules, chacune est soit vivante soit morte. À chaque tour, on regarde les 8 voisines de chaque cellule :
+La grille est remplie de cellules vivantes ou mortes. À chaque tour, on compte les 8 voisines de chaque cellule :
 
-- une cellule morte avec exactement 3 voisines vivantes devient vivante ;
-- une cellule vivante avec 2 ou 3 voisines vivantes reste en vie, sinon elle meurt.
+- une cellule morte qui a exactement 3 voisines vivantes naît ;
+- une cellule vivante qui a 2 ou 3 voisines vivantes survit, sinon elle meurt.
 
-La simulation s'arrête quand la grille ne bouge plus ou quand on atteint le nombre d'itérations max.
+La simulation s'arrête quand plus rien ne bouge ou quand on a atteint le nombre d'itérations demandé.
 
-## Fichier d'entrée
+## Le fichier de départ
 
-Le programme prend en paramètre un fichier texte. La première ligne donne le nombre de lignes et de colonnes, puis on a la grille avec des 0 (morte) et des 1 (vivante) :
+On donne au programme un fichier texte. La première ligne contient le nombre de lignes puis le nombre de colonnes, ensuite vient la grille avec des 0 pour les cellules mortes et des 1 pour les vivantes :
 
 ```
 5 10
@@ -25,34 +25,33 @@ Le programme prend en paramètre un fichier texte. La première ligne donne le n
 0 0 0 0 0 0 0 0 0 0
 ```
 
-## Les deux modes
-
-- **Console** : le programme calcule les `n` premières itérations. Chaque génération est affichée dans le terminal (`#` pour une cellule vivante, `.` pour une morte) et écrite dans un fichier au même format que l'entrée. Les fichiers sont rangés dans un dossier `<nom_du_fichier>_out` (par exemple `planeur_out/generation_0.txt`, `generation_1.txt`…).
-- **Graphique** : la grille s'affiche dans une fenêtre SFML et la simulation démarre direct. La flèche du haut accélère, celle du bas ralentit. Quand la grille est stable ou que le maximum est atteint, la fenêtre reste ouverte sur la dernière génération.
-
-Dans les deux cas, la simulation s'arrête dès que la grille ne change plus.
+Il y a quelques grilles toutes prêtes dans `exemples/` : `planeur.txt`, `clignotant.txt` et `bloc.txt`.
 
 ## Compiler et lancer
 
-Il faut SFML d'installé :
+Il faut avoir SFML :
 ```bash
 sudo apt-get install libsfml-dev
 ```
 
-Ensuite :
+Puis :
 ```bash
 make
 ./jeu_de_la_vie exemples/planeur.txt
 ```
 
-Le programme demande ensuite si la grille est torique (o/n), le mode (1 console, 2 graphique) puis le nombre maximum d'itérations. Sans fichier en paramètre, il demande le chemin au début.
+Le programme pose ensuite trois questions : si on veut une grille torique (o/n), quel mode on veut (1 pour la console, 2 pour le graphique) et le nombre maximum d'itérations. Si on ne met pas de fichier dans la commande, il demande le chemin au début.
 
-Pour lancer les tests unitaires :
+Pour les tests unitaires :
 ```bash
 ./jeu_de_la_vie --test
 ```
 
-Des grilles prêtes à l'emploi sont dans `exemples/` : `planeur.txt`, `clignotant.txt`, `bloc.txt`.
+## Les deux modes
+
+En mode console, chaque génération s'affiche dans le terminal (`#` pour une cellule vivante, `.` pour une morte) et elle est aussi enregistrée dans un fichier, au même format que le fichier de départ. Les fichiers vont dans un dossier qui porte le nom du fichier de départ suivi de `_out`, par exemple `planeur_out/generation_0.txt`, `generation_1.txt`, etc.
+
+En mode graphique, la grille s'affiche dans une fenêtre et la simulation se lance toute seule. On accélère avec la flèche du haut et on ralentit avec celle du bas. À la fin, la fenêtre reste ouverte sur la dernière génération jusqu'à ce qu'on la ferme.
 
 ## Organisation du code
 
@@ -62,66 +61,80 @@ regles/       Regle (interface), RegleConway
 jeu/          Cellule, Grille, Jeu
 fichiers/     GestionFichiers, ErreurFichier
 affichage/    Mode (classe abstraite), ModeConsole, ModeGraphique
-tests/        Tests (tests unitaires)
-exemples/     grilles de départ et grilles attendues par les tests
+tests/        Tests et la classe de tests de la boucle 3
+exemples/     grilles de départ et grilles attendues pour les tests
 diagrammes/   diagrammes UML (classes, activité, séquence)
-main.cpp      lecture des arguments, chargement, choix du mode
+main.cpp      arguments, chargement du fichier et choix du mode
 ```
 
-Tout le code est dans le namespace `jdv`. Les diagrammes sont faits avec draw.io, et une copie en Mermaid s'affiche directement sur GitHub dans [diagrammes/](diagrammes/).
+Tout le code est dans le namespace `jdv`. On a fait les diagrammes sur draw.io, et on en a mis une copie en Mermaid dans [diagrammes/](diagrammes/) pour qu'ils s'affichent sur GitHub.
 
 ## Architecture
 
-Le programme est découpé en trois parties qui ne se mélangent pas : la logique du jeu, la gestion des fichiers et l'affichage.
+On a séparé le programme en trois parties : la logique du jeu, les fichiers et l'affichage. Aucune ne dépend de l'affichage, ce qui nous permet de tester le jeu sans ouvrir de fenêtre.
 
 ### La logique du jeu
 
-- **Cellule** garde un pointeur vers son état. Elle ne sait pas elle-même comment évoluer, elle demande à son état.
-- **Etat** est une interface avec deux méthodes : `estVivant()` et `suivant(voisines, regle)`. **Vivante** et **Morte** l'implémentent. Chacune est un singleton : il n'existe qu'un objet `Vivante` et qu'un objet `Morte` pour tout le programme, et toutes les cellules pointent vers l'un des deux. Le constructeur est privé et la copie est supprimée pour garantir ça.
-- **Regle** est une interface avec `naissance(voisines)` et `survie(voisines)`. **RegleConway** applique les règles de Conway (naissance à 3 voisines, survie à 2 ou 3). Une cellule vivante demande à la règle si elle survit, une cellule morte si elle naît.
-- **Grille** possède ses cellules (`vector<vector<Cellule>>`). Elle compte les voisines vivantes d'une case : en grille normale, ce qui sort de la grille est ignoré ; en grille torique, les bords opposés se touchent, et l'opérateur `==` permet de comparer deux grilles. Comme les états sont des singletons, il suffit de comparer les adresses.
-- **Jeu** possède sa grille et garde une référence vers la règle, sans la posséder. `avancer()` calcule la génération suivante dans une deuxième grille, pour que toutes les cellules changent en même temps à partir de la même génération. Elle renvoie `false` quand la nouvelle grille est identique à l'ancienne, c'est-à-dire quand le jeu est stable.
+Une `Cellule` ne stocke pas un booléen mais un pointeur vers son état. Quand il faut savoir ce qu'elle devient, c'est son état qui décide.
+
+`Etat` est une interface avec deux méthodes, `estVivant()` et `suivant(voisines, regle)`. Elle est implémentée par `Vivante` et `Morte`. Ce sont des singletons : il n'y a qu'un seul objet `Vivante` et un seul objet `Morte` dans tout le programme, et toutes les cellules pointent vers l'un ou l'autre. Pour être sûr qu'on ne puisse pas en créer d'autres, le constructeur est privé et la copie est supprimée.
+
+`Regle` est aussi une interface, avec `naissance(voisines)` et `survie(voisines)`. `RegleConway` contient les règles classiques. Une cellule vivante demande à la règle si elle survit, une cellule morte si elle naît.
+
+`Grille` contient les cellules dans un `vector<vector<Cellule>>`. C'est elle qui compte les voisines vivantes d'une case. Normalement les cases en dehors de la grille sont ignorées, mais si la grille est torique on repasse de l'autre côté. On peut aussi comparer deux grilles avec `==` : comme les états sont des singletons, il suffit de comparer les adresses.
+
+`Jeu` a sa propre copie de la grille et une référence vers la règle (il s'en sert mais ne la possède pas). Dans `avancer()`, on calcule la génération suivante dans une deuxième grille, comme ça toutes les cellules sont calculées à partir de la même génération. La méthode renvoie `false` si la nouvelle grille est la même que l'ancienne, ce qui veut dire que le jeu est stable.
 
 ### Les fichiers
 
-- **GestionFichiers** a deux méthodes statiques : `charger` lit un fichier et renvoie une `Grille`, `sauvegarder` écrit une grille dans un fichier.
-- **ErreurFichier** hérite de `std::runtime_error`. Elle est lancée quand un fichier est introuvable ou mal formé (mauvaises dimensions, valeur autre que 0 ou 1, cellules manquantes ou en trop) et elle est attrapée dans le `main`, qui affiche le message au lieu de planter.
+`GestionFichiers` a deux méthodes statiques : `charger` lit un fichier et renvoie une `Grille`, `sauvegarder` fait l'inverse.
+
+Si le fichier n'existe pas ou qu'il est mal écrit (mauvaises dimensions, autre chose que 0 ou 1, cellules en trop ou en moins), on lance une `ErreurFichier`, qui hérite de `std::runtime_error`. Elle est attrapée dans le `main`, qui affiche le message au lieu de planter.
 
 ### L'affichage
 
-- **Mode** est une classe abstraite avec la méthode `executer(Jeu&)` et le nombre maximum d'itérations.
-- **ModeConsole** crée le dossier `<nom>_out`, puis à chaque génération affiche la grille dans le terminal et la sauvegarde avec `GestionFichiers`.
-- **ModeGraphique** ouvre une fenêtre SFML. Un `sf::Clock` décide quand avancer, ce qui permet de régler la vitesse sans bloquer la fenêtre.
+`Mode` est une classe abstraite qui garde le nombre maximum d'itérations et déclare `executer(Jeu&)`.
 
-Les modes ne font qu'utiliser `Jeu`. La logique du jeu ne connaît rien de l'affichage, ce qui permet de la tester sans fenêtre et d'ajouter un autre mode sans y toucher.
+`ModeConsole` crée le dossier `_out`, puis à chaque génération il affiche la grille et la sauvegarde avec `GestionFichiers`.
+
+`ModeGraphique` ouvre une fenêtre SFML. On utilise un `sf::Clock` pour savoir quand passer à la génération suivante, comme ça on peut changer la vitesse sans bloquer la fenêtre.
 
 ### Le main
 
-Le `main` lit les arguments, charge la grille, crée la `RegleConway` et le `Jeu`, puis crée le mode choisi dans un `std::unique_ptr<Mode>`. L'appel `mode->executer(jeu)` lance la bonne version grâce au polymorphisme.
+Le `main` lit les arguments, charge la grille, crée la `RegleConway` et le `Jeu`, puis le mode choisi dans un `std::unique_ptr<Mode>`. Quand on appelle `mode->executer(jeu)`, c'est la version du bon mode qui s'exécute grâce au polymorphisme.
 
-## Choix de conception
+## Nos choix
 
-- **Polymorphisme d'héritage** à trois endroits : les états, les règles et les modes. Pour ajouter une règle, un type de cellule ou un mode, on écrit une nouvelle classe fille sans modifier `Jeu` ni `Grille`.
-- **Singleton** pour `Vivante` et `Morte` : pas un objet par cellule, et une comparaison de grilles très simple.
-- **Encapsulation** : tous les attributs sont privés. Par exemple, `lignes` et `colonnes` n'ont que des getters, la taille d'une grille ne peut pas changer après sa création.
-- **Composition et agrégation** : `Jeu` possède sa `Grille`, qui possède ses `Cellule`. `Jeu` utilise la `Regle` sans la posséder.
-- **Exceptions** : les erreurs de fichier remontent jusqu'au `main` avec `ErreurFichier`.
+On utilise le polymorphisme à trois endroits : les états, les règles et les modes. Si on veut ajouter une règle, un type de cellule ou un mode, il suffit d'écrire une nouvelle classe fille, sans toucher à `Jeu` ni à `Grille`.
+
+On a choisi le singleton pour `Vivante` et `Morte` pour ne pas créer un objet par cellule, et parce que ça rend la comparaison des grilles très simple.
+
+Tous les attributs sont privés. Par exemple, `lignes` et `colonnes` ont des getters mais pas de setters, donc la taille d'une grille ne peut plus changer une fois qu'elle est créée.
+
+`Jeu` possède sa `Grille`, qui possède ses cellules (composition). Par contre `Jeu` utilise la `Regle` sans la posséder (agrégation).
 
 ## Tests
 
-`./jeu_de_la_vie --test` lance la classe `Tests`. Elle utilise la classe de tests unitaires vue dans la boucle 3 (`tests/UI_test.h`) : `test::printResult` affiche `[OK]` ou `[FAIL]` pour chaque test et compte les résultats. Trois choses sont vérifiées :
+`./jeu_de_la_vie --test` lance la classe `Tests`. On a repris la classe de tests unitaires de la boucle 3 (`tests/UI_test.h`) : `test::printResult` affiche `[OK]` ou `[FAIL]` et compte les résultats.
 
-- **la règle de Conway** : naissance avec 3 voisines, survie avec 2 ou 3, mort avec 1 ou 4 ;
-- **les états** : une `Vivante` ou une `Morte` renvoie le bon état suivant selon son nombre de voisines ;
-- **la grille torique** : le coin d'une grille torique voit les cellules du coin opposé, et le planeur revient à sa place après 60 itérations sur une grille 15×15 ;
-- **la grille à une itération t** : la fonction `testerIterations(depart, attendue, n)` crée un jeu à partir de la grille de départ, le fait avancer `n` fois et compare le résultat avec la grille attendue. Le clignotant après 1 itération doit donner `exemples/clignotant_1.txt`, le planeur après 4 itérations `exemples/planeur_4.txt`.
+On vérifie :
 
-## Bonus 
+- la règle de Conway : une cellule naît avec 3 voisines, survit avec 2 ou 3, meurt avec 1 ou 4 ;
+- les états : `Vivante` et `Morte` renvoient le bon état suivant ;
+- la grille à une itération t, avec `testerIterations(depart, attendue, n)` qui fait avancer un jeu `n` fois et compare le résultat avec la grille attendue. Le clignotant après 1 itération doit donner `exemples/clignotant_1.txt`, et le planeur après 4 itérations `exemples/planeur_4.txt` ;
+- la grille torique : le coin de la grille voit bien les cellules du coin opposé, et sur une grille 15×15 le planeur revient à sa place au bout de 60 itérations.
 
-- ✅ **grille torique** : les bords opposés se touchent, comme sur un donut. `setTorique(true)` change seulement le calcul des voisines : les coordonnées qui sortent de la grille sont ramenées de l'autre côté avec un modulo, `(position + taille) % taille`.
-- cellules obstacles qui ne changent jamais d'état
-- ajout de motifs pré-faits au clavier pendant l'exécution
-- calcul des générations en parallèle
+## Bonus
+
+Fait :
+
+- la grille torique. Les bords opposés se touchent, un peu comme sur un donut. `setTorique(true)` ne change que le calcul des voisines : une coordonnée qui sort de la grille est ramenée de l'autre côté avec `(position + taille) % taille`.
+
+Pas encore fait :
+
+- les cellules obstacles, qui ne changent jamais d'état ;
+- l'ajout de motifs au clavier pendant la simulation ;
+- le calcul des générations en parallèle.
 
 ## Auteurs
 
