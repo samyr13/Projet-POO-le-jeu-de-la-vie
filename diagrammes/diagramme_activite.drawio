@@ -7,73 +7,73 @@
         <mxCell id="debut" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;rounded=1;roundedPerimeter=1;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="470" y="10" as="geometry" />
         </mxCell>
-        <mxCell id="lancer" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="L&#39;utilisateur lance&lt;br&gt;./jeu_de_la_vie [fichier.txt]" vertex="1">
+        <mxCell id="lancer" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="L&#39;utilisateur lance&lt;br&gt;./jeu_de_la_vie [fichier.txt | --test]" vertex="1">
           <mxGeometry height="50" width="230" x="370" y="80" as="geometry" />
         </mxCell>
         <mxCell id="argsOk" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Fichier donné&lt;br&gt;en argument ?" vertex="1">
-          <mxGeometry height="80" width="190" x="390" y="170" as="geometry" />
+          <mxGeometry height="80" width="190" x="390" y="280" as="geometry" />
         </mxCell>
         <mxCell id="usage" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="Demander le chemin du fichier" vertex="1">
-          <mxGeometry height="50" width="230" x="700" y="185" as="geometry" />
+          <mxGeometry height="50" width="230" x="700" y="295" as="geometry" />
         </mxCell>
         <mxCell id="charger" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="Charger le fichier&lt;br&gt;(GestionFichiers::charger)" vertex="1">
-          <mxGeometry height="50" width="230" x="370" y="290" as="geometry" />
+          <mxGeometry height="50" width="230" x="370" y="400" as="geometry" />
         </mxCell>
         <mxCell id="fichierOk" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Fichier valide ?" vertex="1">
-          <mxGeometry height="80" width="190" x="390" y="380" as="geometry" />
+          <mxGeometry height="80" width="190" x="390" y="490" as="geometry" />
         </mxCell>
         <mxCell id="erreur" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;roundedPerimeter=1;" value="Afficher l&#39;erreur&lt;br&gt;(fichier ou choix invalide)" vertex="1">
-          <mxGeometry height="50" width="230" x="700" y="395" as="geometry" />
+          <mxGeometry height="50" width="230" x="700" y="505" as="geometry" />
         </mxCell>
         <mxCell id="creer" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="Créer la Grille, la RegleConway et le Jeu,&lt;br&gt;puis demander le mode et le nombre d&#39;itérations" vertex="1">
-          <mxGeometry height="60" width="250" x="360" y="495" as="geometry" />
+          <mxGeometry height="60" width="250" x="360" y="605" as="geometry" />
         </mxCell>
         <mxCell id="modeChoix" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Mode choisi ?" vertex="1">
-          <mxGeometry height="80" width="190" x="390" y="590" as="geometry" />
+          <mxGeometry height="80" width="190" x="390" y="700" as="geometry" />
         </mxCell>
         <mxCell id="dossier" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;roundedPerimeter=1;" value="Créer le dossier &lt;nom&gt;_out" vertex="1">
-          <mxGeometry height="50" width="230" x="120" y="740" as="geometry" />
+          <mxGeometry height="50" width="230" x="120" y="850" as="geometry" />
         </mxCell>
         <mxCell id="sauver" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;roundedPerimeter=1;" value="Afficher la génération et la&lt;br&gt;sauvegarder dans un fichier" vertex="1">
-          <mxGeometry height="50" width="230" x="120" y="830" as="geometry" />
+          <mxGeometry height="50" width="230" x="120" y="940" as="geometry" />
         </mxCell>
         <mxCell id="avancerC" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="jeu.avancer()" vertex="1">
-          <mxGeometry height="50" width="230" x="120" y="920" as="geometry" />
+          <mxGeometry height="50" width="230" x="120" y="1030" as="geometry" />
         </mxCell>
         <mxCell id="finC" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Grille stable ou&lt;br&gt;maximum atteint ?" vertex="1">
-          <mxGeometry height="80" width="190" x="140" y="1010" as="geometry" />
+          <mxGeometry height="80" width="190" x="140" y="1120" as="geometry" />
         </mxCell>
         <mxCell id="ouvrir" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;roundedPerimeter=1;" value="Ouvrir la fenêtre SFML" vertex="1">
-          <mxGeometry height="50" width="230" x="670" y="720" as="geometry" />
+          <mxGeometry height="50" width="230" x="670" y="830" as="geometry" />
         </mxCell>
         <mxCell id="evts" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;roundedPerimeter=1;" value="Traiter les événements&lt;br&gt;(flèches = vitesse, fermeture)" vertex="1">
-          <mxGeometry height="50" width="230" x="670" y="810" as="geometry" />
+          <mxGeometry height="50" width="230" x="670" y="920" as="geometry" />
         </mxCell>
         <mxCell id="ferme" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Fenêtre fermée ?" vertex="1">
-          <mxGeometry height="80" width="190" x="690" y="900" as="geometry" />
-        </mxCell>
-        <mxCell id="delai" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Délai écoulé et&lt;br&gt;pas encore fini ?" vertex="1">
           <mxGeometry height="80" width="190" x="690" y="1010" as="geometry" />
         </mxCell>
+        <mxCell id="delai" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Délai écoulé et&lt;br&gt;pas encore fini ?" vertex="1">
+          <mxGeometry height="80" width="190" x="690" y="1120" as="geometry" />
+        </mxCell>
         <mxCell id="avancerG" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="jeu.avancer()" vertex="1">
-          <mxGeometry height="50" width="230" x="930" y="1025" as="geometry" />
+          <mxGeometry height="50" width="230" x="930" y="1135" as="geometry" />
         </mxCell>
         <mxCell id="dessiner" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;roundedPerimeter=1;" value="Dessiner la grille" vertex="1">
-          <mxGeometry height="50" width="230" x="670" y="1130" as="geometry" />
+          <mxGeometry height="50" width="230" x="670" y="1240" as="geometry" />
         </mxCell>
         <mxCell id="fin" parent="1" style="ellipse;html=1;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;rounded=1;roundedPerimeter=1;" value="" vertex="1">
-          <mxGeometry height="34" width="34" x="470" y="1260" as="geometry" />
+          <mxGeometry height="34" width="34" x="470" y="1370" as="geometry" />
         </mxCell>
         <mxCell id="tc" parent="1" style="text;html=1;fontStyle=1;fontSize=13;rounded=1;roundedPerimeter=1;" value="Mode console" vertex="1">
-          <mxGeometry height="24" width="200" x="120" y="700" as="geometry" />
+          <mxGeometry height="24" width="200" x="120" y="810" as="geometry" />
         </mxCell>
         <mxCell id="tg" parent="1" style="text;html=1;fontStyle=1;fontSize=13;rounded=1;roundedPerimeter=1;" value="Mode graphique" vertex="1">
-          <mxGeometry height="24" width="200" x="670" y="680" as="geometry" />
+          <mxGeometry height="24" width="200" x="670" y="790" as="geometry" />
         </mxCell>
         <mxCell id="a1" edge="1" parent="1" source="debut" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="lancer" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a2" edge="1" parent="1" source="lancer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="argsOk" value="">
+        <mxCell id="a2" edge="1" parent="1" source="lancer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="testOk" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a3" edge="1" parent="1" source="argsOk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="charger" value="[oui]">
@@ -97,8 +97,8 @@
         <mxCell id="a9" edge="1" parent="1" source="erreur" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="fin" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1170" y="420" />
-              <mxPoint x="1170" y="1277" />
+              <mxPoint x="1170" y="530" />
+              <mxPoint x="1170" y="1387" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -114,7 +114,7 @@
         <mxCell id="a26" edge="1" parent="1" source="modeChoix" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0.25;entryX=0.5;entryY=1;" target="erreur" value="[choix invalide]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="815" y="610" />
+              <mxPoint x="815" y="720" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -130,15 +130,15 @@
         <mxCell id="a16" edge="1" parent="1" source="finC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="sauver" value="[non]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="90" y="1050" />
-              <mxPoint x="90" y="855" />
+              <mxPoint x="90" y="1160" />
+              <mxPoint x="90" y="965" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="a17" edge="1" parent="1" source="finC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="fin" value="[oui]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="235" y="1277" />
+              <mxPoint x="235" y="1387" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -151,7 +151,7 @@
         <mxCell id="a20" edge="1" parent="1" source="ferme" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="fin" value="[oui]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="487" y="940" />
+              <mxPoint x="487" y="1050" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -160,7 +160,7 @@
         </mxCell>
         <mxCell id="a22" edge="1" parent="1" source="delai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" value="[oui]">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="930" y="1050.0000000000002" as="targetPoint" />
+            <mxPoint x="930" y="1160.0000000000002" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="a23" edge="1" parent="1" source="delai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="dessiner" value="[non]">
@@ -169,18 +169,36 @@
         <mxCell id="a24" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="dessiner" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1045" y="1155" />
+              <mxPoint x="1045" y="1265" />
             </Array>
-            <mxPoint x="1045" y="1075.0000000000002" as="sourcePoint" />
+            <mxPoint x="1045" y="1185.0000000000002" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="a25" edge="1" parent="1" source="dessiner" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="evts" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="630" y="1155" />
-              <mxPoint x="630" y="835" />
+              <mxPoint x="630" y="1265" />
+              <mxPoint x="630" y="945" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="testOk" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;roundedPerimeter=1;" value="Argument&lt;br&gt;--test ?" vertex="1">
+          <mxGeometry height="80" width="190" x="390" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="tests" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;" value="Lancer les tests unitaires&lt;br&gt;(Tests::lancerTests)" vertex="1">
+          <mxGeometry height="50" width="230" x="700" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="finTests" parent="1" style="ellipse;html=1;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;rounded=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="1000" y="193" as="geometry" />
+        </mxCell>
+        <mxCell id="a27" edge="1" parent="1" source="testOk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="tests" value="[oui]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a28" edge="1" parent="1" source="testOk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="argsOk" value="[non]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a29" edge="1" parent="1" source="tests" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endSize=8;fontSize=11;labelBackgroundColor=#ffffff;" target="finTests" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
