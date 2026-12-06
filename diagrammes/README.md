@@ -116,9 +116,11 @@ classDiagram
         -int lignes
         -int colonnes
         -std::vector~std::vector~Cellule~~ cellules
+        -bool torique
         +Grille(int lignes, int colonnes)
         +getLignes() int
         +getColonnes() int
+        +setTorique(bool torique)
         +cellule(int l, int c) Cellule&
         +cellule(int l, int c) const Cellule&
         +compterVoisinesVivantes(int l, int c) int
@@ -202,7 +204,7 @@ flowchart TD
     charger["Charger le fichier<br/>(GestionFichiers::charger)"]
     fichierOk{"Fichier valide ?"}
     erreur["Afficher l'erreur<br/>(fichier ou choix invalide)"]
-    creer["Créer la Grille, la RegleConway et le Jeu,<br/>puis demander le mode et le nombre d'itérations"]
+    creer["Demander si la grille est torique, créer la RegleConway<br/>et le Jeu, puis demander le mode et le nombre d'itérations"]
     modeChoix{"Mode choisi ?"}
     fin(["Fin"])
 

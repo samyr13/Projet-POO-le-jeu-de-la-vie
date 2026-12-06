@@ -45,7 +45,7 @@ make
 ./jeu_de_la_vie exemples/planeur.txt
 ```
 
-Le programme demande ensuite le mode (1 console, 2 graphique) puis le nombre maximum d'itérations. Sans fichier en paramètre, il demande le chemin au début.
+Le programme demande ensuite si la grille est torique (o/n), le mode (1 console, 2 graphique) puis le nombre maximum d'itérations. Sans fichier en paramètre, il demande le chemin au début.
 
 Pour lancer les tests unitaires :
 ```bash
@@ -79,7 +79,7 @@ Le programme est découpé en trois parties qui ne se mélangent pas : la logiqu
 - **Cellule** garde un pointeur vers son état. Elle ne sait pas elle-même comment évoluer, elle demande à son état.
 - **Etat** est une interface avec deux méthodes : `estVivant()` et `suivant(voisines, regle)`. **Vivante** et **Morte** l'implémentent. Chacune est un singleton : il n'existe qu'un objet `Vivante` et qu'un objet `Morte` pour tout le programme, et toutes les cellules pointent vers l'un des deux. Le constructeur est privé et la copie est supprimée pour garantir ça.
 - **Regle** est une interface avec `naissance(voisines)` et `survie(voisines)`. **RegleConway** applique les règles de Conway (naissance à 3 voisines, survie à 2 ou 3). Une cellule vivante demande à la règle si elle survit, une cellule morte si elle naît.
-- **Grille** possède ses cellules (`vector<vector<Cellule>>`). Elle compte les voisines vivantes d'une case en ignorant ce qui sort de la grille, et l'opérateur `==` permet de comparer deux grilles. Comme les états sont des singletons, il suffit de comparer les adresses.
+- **Grille** possède ses cellules (`vector<vector<Cellule>>`). Elle compte les voisines vivantes d'une case : en grille normale, ce qui sort de la grille est ignoré ; en grille torique, les bords opposés se touchent, et l'opérateur `==` permet de comparer deux grilles. Comme les états sont des singletons, il suffit de comparer les adresses.
 - **Jeu** possède sa grille et garde une référence vers la règle, sans la posséder. `avancer()` calcule la génération suivante dans une deuxième grille, pour que toutes les cellules changent en même temps à partir de la même génération. Elle renvoie `false` quand la nouvelle grille est identique à l'ancienne, c'est-à-dire quand le jeu est stable.
 
 ### Les fichiers
@@ -113,11 +113,12 @@ Le `main` lit les arguments, charge la grille, crée la `RegleConway` et le `Jeu
 
 - **la règle de Conway** : naissance avec 3 voisines, survie avec 2 ou 3, mort avec 1 ou 4 ;
 - **les états** : une `Vivante` ou une `Morte` renvoie le bon état suivant selon son nombre de voisines ;
+- **la grille torique** : le coin d'une grille torique voit les cellules du coin opposé, et le planeur revient à sa place après 60 itérations sur une grille 15×15 ;
 - **la grille à une itération t** : la fonction `testerIterations(depart, attendue, n)` crée un jeu à partir de la grille de départ, le fait avancer `n` fois et compare le résultat avec la grille attendue. Le clignotant après 1 itération doit donner `exemples/clignotant_1.txt`, le planeur après 4 itérations `exemples/planeur_4.txt`.
 
 ## Bonus 
 
-- grille torique (les bords se rejoignent)
+- ✅ **grille torique** : les bords opposés se touchent, comme sur un donut. `setTorique(true)` change seulement le calcul des voisines : les coordonnées qui sortent de la grille sont ramenées de l'autre côté avec un modulo, `(position + taille) % taille`.
 - cellules obstacles qui ne changent jamais d'état
 - ajout de motifs pré-faits au clavier pendant l'exécution
 - calcul des générations en parallèle
