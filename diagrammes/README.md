@@ -98,7 +98,7 @@ classDiagram
     class ModeGraphique {
         -sf::RenderWindow fenetre
         -sf::Time delai
-        +ModeGraphique(int maxIterations)
+        +ModeGraphique(int maxIterations, int millisecondes)
         +executer(Jeu& jeu)
     }
 
@@ -216,8 +216,8 @@ flowchart TD
     end
 
     subgraph graphique["Mode graphique"]
-        ouvrir["Ouvrir la fenêtre SFML"]
-        evts["Traiter les événements<br/>(flèches = vitesse, fermeture)"]
+        ouvrir["Demander le délai (ms),<br/>puis ouvrir la fenêtre SFML"]
+        evts["Traiter les événements<br/>(fermeture de la fenêtre)"]
         ferme{"Fenêtre fermée ?"}
         delai{"Délai écoulé et<br/>pas encore fini ?"}
         avancerG["jeu.avancer()"]

@@ -175,7 +175,7 @@
           <mxGeometry height="66" width="290" y="64" as="geometry" />
         </mxCell>
         <mxCell id="ModeGraphique" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="ModeGraphique" vertex="1">
-          <mxGeometry height="132" width="290" x="730" y="240" as="geometry" />
+          <mxGeometry height="150" width="290" x="730" y="240" as="geometry" />
         </mxCell>
         <mxCell id="c17" parent="ModeGraphique" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="-fenetre : sf::RenderWindow&lt;br&gt;-delai : sf::Time" vertex="1">
           <mxGeometry height="48" width="290" y="28" as="geometry" />
@@ -183,8 +183,8 @@
         <mxCell id="c18" parent="ModeGraphique" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="290" y="76" as="geometry" />
         </mxCell>
-        <mxCell id="c19" parent="ModeGraphique" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ModeGraphique(maxIterations : int)&lt;br&gt;+executer(jeu : Jeu&amp;amp;)" vertex="1">
-          <mxGeometry height="48" width="290" y="84" as="geometry" />
+        <mxCell id="c19" parent="ModeGraphique" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ModeGraphique(maxIterations : int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;millisecondes : int)&lt;br&gt;+executer(jeu : Jeu&amp;amp;)" vertex="1">
+          <mxGeometry height="66" width="290" y="84" as="geometry" />
         </mxCell>
         <mxCell id="Jeu" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Jeu" vertex="1">
           <mxGeometry height="192" width="300" x="560" y="460" as="geometry" />
