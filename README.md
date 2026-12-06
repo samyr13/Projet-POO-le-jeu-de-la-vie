@@ -63,11 +63,11 @@ fichiers/     GestionFichiers, ErreurFichier
 affichage/    Mode (classe abstraite), ModeConsole, ModeGraphique
 tests/        Tests et la classe de tests de la boucle 3
 exemples/     grilles de départ et grilles attendues pour les tests
-diagrammes/   diagrammes UML (classes, activité, séquence)
+livrable1/    livrable 1 : diagrammes UML (classes, activité, séquence) et environnement de développement
 main.cpp      arguments, chargement du fichier et choix du mode
 ```
 
-Tout le code est dans le namespace `jdv`. On a fait les diagrammes sur draw.io, et on en a mis une copie en Mermaid dans [diagrammes/](diagrammes/) pour qu'ils s'affichent sur GitHub.
+Tout le code est dans le namespace `jdv`. On a fait les diagrammes sur draw.io, et on en a mis une copie en Mermaid dans [livrable1/](livrable1/) pour qu'ils s'affichent sur GitHub.
 
 ## Architecture
 
