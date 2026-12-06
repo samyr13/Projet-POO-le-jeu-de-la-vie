@@ -4,12 +4,15 @@
 
 namespace jdv {
 
-ModeGraphique::ModeGraphique(int maxIterations) : Mode(maxIterations) {}
+ModeGraphique::ModeGraphique(int maxIterations, int millisecondes) : Mode(maxIterations), delai(sf::milliseconds(millisecondes)) {}
 
 void ModeGraphique::executer(Jeu& jeu) {
+    // Sous WSL, SFML affiche "Setting vertical sync not supported" en ouvrant la fenetre.
+    // On coupe ses messages d'erreur le temps du create, puis on les remet.
+    std::streambuf* ancienneSortie = sf::err().rdbuf(nullptr);
     fenetre.create(sf::VideoMode(800, 600), "Jeu de la Vie");
+    sf::err().rdbuf(ancienneSortie);
     fenetre.setFramerateLimit(60);
-    delai = sf::seconds(0.5f);
 
     sf::Clock horloge;
     int iteration = 0;
@@ -20,12 +23,6 @@ void ModeGraphique::executer(Jeu& jeu) {
         while (fenetre.pollEvent(evenement)) {
             if (evenement.type == sf::Event::Closed) {
                 fenetre.close();
-            } else if (evenement.type == sf::Event::KeyPressed) {
-                if (evenement.key.code == sf::Keyboard::Up && delai > sf::milliseconds(50)) {
-                    delai -= sf::milliseconds(50);
-                } else if (evenement.key.code == sf::Keyboard::Down && delai < sf::seconds(2)) {
-                    delai += sf::milliseconds(50);
-                }
             }
         }
 

@@ -64,7 +64,14 @@ int main(int argc, char* argv[]) {
             std::string dossier = std::filesystem::path(chemin).stem().string() + "_out";
             mode = std::make_unique<ModeConsole>(dossier, maxIterations);
         } else {
-            mode = std::make_unique<ModeGraphique>(maxIterations);
+            int delai = 0;
+            std::cout << "Delai entre deux generations (en millisecondes) : ";
+            std::cin >> delai;
+            if (delai <= 0) {
+                std::cerr << "Le delai doit etre un entier superieur a 0." << std::endl;
+                return 1;
+            }
+            mode = std::make_unique<ModeGraphique>(maxIterations, delai);
         }
 
         mode->executer(jeu);
