@@ -4,6 +4,8 @@
 #include "jeu/Cellule.h"
 #include "etats/Vivante.h"
 #include "etats/Morte.h"
+#include "etats/ObstacleVivant.h"
+#include "etats/ObstacleMort.h"
 #include <fstream>
 #include <string>
 
@@ -25,11 +27,16 @@ Grille GestionFichiers::charger(const std::string& chemin) {
     for (int i = 0; i < lignes; ++i) {
         for (int j = 0; j < colonnes; ++j) {
             int etat;
-            if (!(fichier >> etat) || (etat != 0 && etat != 1)) {
+            // 0 = morte, 1 = vivante, 2 = obstacle mort, 3 = obstacle vivant
+            if (!(fichier >> etat) || etat < 0 || etat > 3) {
                 throw ErreurFichier("État de cellule invalide dans le fichier : " + chemin);
             }
             if (etat == 1) {
                 grille.cellule(i, j).changerEtat(Vivante::instance());
+            } else if (etat == 2) {
+                grille.cellule(i, j).changerEtat(ObstacleMort::instance());
+            } else if (etat == 3) {
+                grille.cellule(i, j).changerEtat(ObstacleVivant::instance());
             } else {
                 grille.cellule(i, j).changerEtat(Morte::instance());
             }
@@ -54,7 +61,14 @@ void GestionFichiers::sauvegarder(const Grille& grille, const std::string& chemi
 
     for (int i = 0; i < grille.getLignes(); ++i) {
         for (int j = 0; j < grille.getColonnes(); ++j) {
-            if (grille.cellule(i, j).estVivant()) {
+            const Cellule& cellule = grille.cellule(i, j);
+            if (cellule.getEtat().estObstacle()) {
+                if (cellule.estVivant()) {
+                    fichier << 3;
+                } else {
+                    fichier << 2;
+                }
+            } else if (cellule.estVivant()) {
                 fichier << 1;
             } else {
                 fichier << 0;
