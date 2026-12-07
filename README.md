@@ -1,4 +1,6 @@
-# Jeu de la vie - Projet POO
+<p align="center">
+  <img src="images/titre.svg" alt="Jeu de la vie" width="100%">
+</p>
 
 Projet C++ fait en binôme pour le bloc Programmation Orientée Objet (CPI A2, CESI).
 On devait coder le jeu de la vie de Conway en utilisant le plus possible la POO (classes, héritage, polymorphisme, SOLID). La partie graphique est faite avec SFML.
