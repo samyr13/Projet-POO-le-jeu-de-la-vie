@@ -2,6 +2,8 @@
 
 Ce dossier contient le livrable 1 du projet : le diagramme de classes, le diagramme d'activité, le diagramme de séquence et notre environnement de développement (partie 5).
 
+Le livrable à rendre est le PDF [Livrable1_Jeu_de_la_vie.pdf](Livrable1_Jeu_de_la_vie.pdf).
+
 Les fichiers `.drawio` sont les sources (à ouvrir avec draw.io).
 Les diagrammes ci-dessous en sont la copie en Mermaid, pour qu'ils s'affichent directement sur GitHub.
 

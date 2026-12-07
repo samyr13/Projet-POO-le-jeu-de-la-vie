@@ -65,7 +65,7 @@ fichiers/     GestionFichiers, ErreurFichier
 affichage/    Mode (classe abstraite), ModeConsole, ModeGraphique
 tests/        Tests et la classe de tests de la boucle 3
 exemples/     grilles de départ et grilles attendues pour les tests
-livrable1/    livrable 1 : diagrammes UML (classes, activité, séquence) et environnement de développement
+livrable1/    livrable 1 : le PDF, les diagrammes UML (classes, activité, séquence) et l'environnement de développement
 main.cpp      arguments, chargement du fichier et choix du mode
 ```
 
