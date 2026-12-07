@@ -2,6 +2,7 @@
 #include "jeu/Jeu.h"
 #include "etats/Etat.h"
 #include <SFML/Graphics.hpp>
+#include <iostream>
 
 namespace jdv {
 
@@ -10,8 +11,9 @@ ModeGraphique::ModeGraphique(int maxIterations, int millisecondes) : Mode(maxIte
 void ModeGraphique::executer(Jeu& jeu) {
     // Sous WSL, SFML affiche "Setting vertical sync not supported" en ouvrant la fenetre.
     // On coupe ses messages d'erreur le temps du create, puis on les remet.
+    int iteration = 0;
     std::streambuf* ancienneSortie = sf::err().rdbuf(nullptr);
-    fenetre.create(sf::VideoMode(800, 600), "Jeu de la Vie");
+    fenetre.create(sf::VideoMode(800, 600), "Jeu de la Vie " + std::to_string(iteration) + " generations");
     sf::err().rdbuf(ancienneSortie);
     fenetre.setFramerateLimit(60);
 
@@ -22,7 +24,6 @@ void ModeGraphique::executer(Jeu& jeu) {
     fenetre.setPosition(sf::Vector2i(x, y));
 
     sf::Clock horloge;
-    int iteration = 0;
     bool fini = false;
 
     while (fenetre.isOpen()) {
@@ -36,6 +37,8 @@ void ModeGraphique::executer(Jeu& jeu) {
         if (!fini && horloge.getElapsedTime() >= delai) {
             bool aChange = jeu.avancer();
             ++iteration;
+            std::string titre = "Jeu de la Vie - " + std::to_string(iteration) + " génération(s)";
+            fenetre.setTitle(sf::String::fromUtf8(titre.begin(), titre.end()));
             if (!aChange || iteration >= maxIterations) {
                 fini = true;
             }
