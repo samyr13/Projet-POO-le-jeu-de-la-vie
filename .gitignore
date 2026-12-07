@@ -12,3 +12,6 @@
 
 # Fichiers générés par la compilation
 /build/
+
+# Réglages de l'éditeur de chacun
+.vscode/

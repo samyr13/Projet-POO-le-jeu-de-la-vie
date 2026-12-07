@@ -111,7 +111,7 @@ On utilise le polymorphisme à trois endroits : les états, les règles et les m
 
 On a choisi le singleton pour les états pour ne pas créer un objet par cellule, et parce que ça rend la comparaison des grilles très simple.
 
-Tous les attributs sont privés. Par exemple, `lignes` et `colonnes` ont des getters mais pas de setters, donc la taille d'une grille ne peut plus changer une fois qu'elle est créée.
+Les attributs sont privés, sauf `maxIterations` dans `Mode`, qui est protégé pour que `ModeConsole` et `ModeGraphique` puissent s'en servir. Par exemple, `lignes` et `colonnes` ont des getters mais pas de setters, donc la taille d'une grille ne peut plus changer une fois qu'elle est créée.
 
 `Jeu` possède sa `Grille`, qui possède ses cellules (composition). Par contre `Jeu` utilise la `Regle` sans la posséder (agrégation).
 
