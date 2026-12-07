@@ -13,15 +13,36 @@ void ModeGraphique::executer(Jeu& jeu) {
     // On coupe ses messages d'erreur le temps du create, puis on les remet.
     int iteration = 0;
     std::streambuf* ancienneSortie = sf::err().rdbuf(nullptr);
-    fenetre.create(sf::VideoMode(800, 600), "Jeu de la Vie " + std::to_string(iteration) + " generations");
+    fenetre.create(sf::VideoMode(800, 800), "Jeu de la Vie " + std::to_string(iteration) + " generations");
     sf::err().rdbuf(ancienneSortie);
     fenetre.setFramerateLimit(60);
 
     // On place la fenetre au milieu de l'ecran
     sf::VideoMode ecran = sf::VideoMode::getDesktopMode();
     int x = (static_cast<int>(ecran.width) - 800) / 2;
-    int y = (static_cast<int>(ecran.height) - 600) / 2;
+    int y = (static_cast<int>(ecran.height) - 800) / 2;
     fenetre.setPosition(sf::Vector2i(x, y));
+
+    // La taille de la grille ne change pas : on calcule la taille des cases une seule fois
+    int lignes = jeu.getGrille().getLignes();
+    int colonnes = jeu.getGrille().getColonnes();
+    float largeurCellule = static_cast<float>(fenetre.getSize().x) / colonnes;
+    float hauteurCellule = static_cast<float>(fenetre.getSize().y) / lignes;
+
+    // Quadrillage gris clair, prepare une seule fois. Les traits passent dans
+    // l'espace de 1 pixel laisse entre deux cases.
+    sf::Color gris(215, 215, 215);
+    sf::VertexArray quadrillage(sf::Lines);
+    for (int i = 1; i < lignes; ++i) {
+        float yTrait = i * hauteurCellule - 0.5f;
+        quadrillage.append(sf::Vertex(sf::Vector2f(0.0f, yTrait), gris));
+        quadrillage.append(sf::Vertex(sf::Vector2f(colonnes * largeurCellule, yTrait), gris));
+    }
+    for (int j = 1; j < colonnes; ++j) {
+        float xTrait = j * largeurCellule - 0.5f;
+        quadrillage.append(sf::Vertex(sf::Vector2f(xTrait, 0.0f), gris));
+        quadrillage.append(sf::Vertex(sf::Vector2f(xTrait, lignes * hauteurCellule), gris));
+    }
 
     sf::Clock horloge;
     bool fini = false;
@@ -31,6 +52,15 @@ void ModeGraphique::executer(Jeu& jeu) {
         while (fenetre.pollEvent(evenement)) {
             if (evenement.type == sf::Event::Closed) {
                 fenetre.close();
+            }
+            // Fleche du haut : plus rapide (50 ms minimum), fleche du bas : plus lent
+            if (evenement.type == sf::Event::KeyPressed) {
+                if (evenement.key.code == sf::Keyboard::Up && delai > sf::milliseconds(50)) {
+                    delai -= sf::milliseconds(50);
+                }
+                if (evenement.key.code == sf::Keyboard::Down) {
+                    delai += sf::milliseconds(50);
+                }
             }
         }
 
@@ -51,14 +81,9 @@ void ModeGraphique::executer(Jeu& jeu) {
         }
 
         fenetre.clear(sf::Color::White);
+        fenetre.draw(quadrillage);
 
         const Grille& grille = jeu.getGrille();
-        int lignes = grille.getLignes();
-        int colonnes = grille.getColonnes();
-
-        float largeurCellule = static_cast<float>(fenetre.getSize().x) / colonnes;
-        float hauteurCellule = static_cast<float>(fenetre.getSize().y) / lignes;
-
         sf::RectangleShape carre(sf::Vector2f(largeurCellule - 1.0f, hauteurCellule - 1.0f));
 
         // Vivante en noir, obstacle vivant en rouge, obstacle mort en gris.
