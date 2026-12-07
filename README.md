@@ -51,7 +51,7 @@ Pour les tests unitaires :
 
 ## Les deux modes
 
-En mode console, chaque génération s'affiche dans le terminal (`#` pour une cellule vivante, `.` pour une morte, `@` pour un obstacle vivant et `x` pour un obstacle mort) et elle est aussi enregistrée dans un fichier, au même format que le fichier de départ. Les fichiers vont dans un dossier qui porte le nom du fichier de départ suivi de `_out`, par exemple `planeur_out/generation_0.txt`, `generation_1.txt`, etc.
+En mode console, chaque génération s'affiche dans le terminal avec les mêmes chiffres que dans le fichier de départ (0 pour une cellule morte, 1 pour une vivante, 2 pour un obstacle mort et 3 pour un obstacle vivant) et elle est aussi enregistrée dans un fichier, au même format que le fichier de départ. Les fichiers vont dans un dossier qui porte le nom du fichier de départ suivi de `_out`, par exemple `planeur_out/generation_0.txt`, `generation_1.txt`, etc.
 
 En mode graphique, la grille s'affiche dans une fenêtre (cellules vivantes en noir, obstacles vivants en rouge, obstacles morts en gris) et la simulation se lance toute seule, avec le délai choisi au lancement entre deux générations. À la fin, la fenêtre reste ouverte sur la dernière génération jusqu'à ce qu'on la ferme.
 

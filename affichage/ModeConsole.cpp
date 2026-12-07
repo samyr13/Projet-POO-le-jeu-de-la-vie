@@ -40,14 +40,14 @@ void ModeConsole::afficherGrille(const Grille& grille, int generation) const {
             const Cellule& cellule = grille.cellule(i, j);
             if (cellule.getEtat().estObstacle()) {
                 if (cellule.estVivant()) {
-                    std::cout << "@ ";
+                    std::cout << "3 ";
                 } else {
-                    std::cout << "x ";
+                    std::cout << "2 ";
                 }
             } else if (cellule.estVivant()) {
-                std::cout << "# ";
+                std::cout << "1 ";
             } else {
-                std::cout << ". ";
+                std::cout << "0 ";
             }
         }
         std::cout << std::endl;
