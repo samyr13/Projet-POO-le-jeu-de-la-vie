@@ -27,7 +27,7 @@ On donne au programme un fichier texte. La première ligne contient le nombre de
 0 0 0 0 0 0 0 0 0 0
 ```
 
-Il y a quelques grilles toutes prêtes dans `exemples/` : `planeur.txt`, `clignotant.txt`, `bloc.txt` et `obstacles.txt`.
+Il y a quelques grilles toutes prêtes dans `exemples/` : `planeur.txt`, `clignotant.txt`, `bloc.txt`, `obstacles.txt` (la petite grille des tests) et `obstacle.txt` (un planeur qui croise des obstacles).
 
 ## Compiler et lancer
 
