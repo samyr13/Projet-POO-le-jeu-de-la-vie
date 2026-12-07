@@ -29,7 +29,24 @@ const Cellule& Grille::cellule(int l, int c) const {
     return cellules[l][c]; 
 }
 
+void Grille::placerMotif(const std::vector<std::pair<int, int>>& motif,
+                         int ligneDepart, int colonneDepart,
+                         const Etat& etat) {
+    for (const auto& pos : motif) {
+        int l = ligneDepart + pos.first;     // pos.first  = décalage en ligne
+        int c = colonneDepart + pos.second;  // pos.second = décalage en colonne
 
+        if (torique) {
+            // ramène dans la grille, même si l ou c est négatif
+            l = ((l % lignes) + lignes) % lignes;
+            c = ((c % colonnes) + colonnes) % colonnes;
+        }
+
+        if (l >= 0 && l < lignes && c >= 0 && c < colonnes) {
+            cellules[l][c].changerEtat(etat);
+        }
+    }
+}
 int Grille::compterVoisinesVivantes(int l, int c) const {
     int compte = 0;
     for (int i = -1; i <= 1; ++i) {

@@ -29,6 +29,10 @@ const Grille& Jeu::getGrille() const {
     return grille;
 }
 
+Grille& Jeu::getGrille() {
+    return grille;
+}
+
 int Jeu::getGeneration() const {
     return generation;
 }
