@@ -37,8 +37,13 @@ void ModeGraphique::executer(Jeu& jeu) {
         if (!fini && horloge.getElapsedTime() >= delai) {
             bool aChange = jeu.avancer();
             ++iteration;
-            std::string titre = "Jeu de la Vie - " + std::to_string(iteration) + " génération(s)";
-            fenetre.setTitle(sf::String::fromUtf8(titre.begin(), titre.end()));
+            if (iteration==1) {
+                std::string titre = "Jeu de la Vie - " + std::to_string(iteration) + " génération";
+                fenetre.setTitle(sf::String::fromUtf8(titre.begin(), titre.end()));
+            } else {
+                std::string titre = "Jeu de la Vie - " + std::to_string(iteration) + " générations";
+                fenetre.setTitle(sf::String::fromUtf8(titre.begin(), titre.end()));
+            }
             if (!aChange || iteration >= maxIterations) {
                 fini = true;
             }
