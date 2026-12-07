@@ -3,19 +3,21 @@
 #   make clean  supprime tout ce qui a été généré
 
 # Compilateur et options de compilation
+# -Iinclude : les #include "etats/Etat.h" sont cherchés dans include/
 CXX      = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -g -I.
+CXXFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude
 
 # Bibliothèques SFML, données à l'éditeur de liens (toujours à la fin)
 LDLIBS   = -lsfml-graphics -lsfml-window -lsfml-system
 
 # Nom du programme et dossiers qui contiennent le code
+# (les .h sont dans include/, les .cpp dans src/, rangés dans les mêmes sous-dossiers)
 EXEC     = jeu_de_la_vie
-DOSSIERS = etats jeu regles fichiers affichage tests
+DOSSIERS = src src/etats src/jeu src/regles src/fichiers src/affichage src/tests
 BUILD    = build
 
 # Tous les .cpp du programme, et le .o correspondant à chacun dans build/
-SOURCES  = main.cpp $(foreach d,$(DOSSIERS),$(wildcard $(d)/*.cpp))
+SOURCES  = $(foreach d,$(DOSSIERS),$(wildcard $(d)/*.cpp))
 OBJETS   = $(SOURCES:%.cpp=$(BUILD)/%.o)
 
 all: $(EXEC)

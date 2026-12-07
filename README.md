@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/titre.svg" alt="Jeu de la vie" width="100%">
+  <img src="livrable1/titre.svg" alt="Jeu de la vie" width="100%">
 </p>
 
 Projet C++ fait en binôme pour le bloc Programmation Orientée Objet (CPI A2, CESI).
@@ -57,6 +57,8 @@ En mode graphique, la grille s'affiche dans une fenêtre avec un quadrillage gri
 
 ## Organisation du code
 
+Les `.h` sont dans `include/` et les `.cpp` dans `src/`. Des deux côtés, on retrouve les mêmes sous-dossiers, un par partie du programme :
+
 ```
 etats/        Etat (classe abstraite), Vivante, Morte, ObstacleVivant, ObstacleMort
 regles/       Regle (interface), RegleConway
@@ -64,12 +66,17 @@ jeu/          Cellule, Grille, Jeu
 fichiers/     GestionFichiers, ErreurFichier
 affichage/    Mode (classe abstraite), ModeConsole, ModeGraphique
 tests/        Tests et la classe de tests de la boucle 3
-exemples/     grilles de départ et grilles attendues pour les tests
-livrable1/    livrable 1 : le PDF, les diagrammes UML (classes, activité, séquence) et l'environnement de développement
-main.cpp      arguments, chargement du fichier et choix du mode
 ```
 
-Tout le code est dans le namespace `jdv`. On a fait les diagrammes sur draw.io, et on en a mis une copie en Mermaid dans [livrable1/](livrable1/) pour qu'ils s'affichent sur GitHub.
+À côté :
+
+```
+src/main.cpp  arguments, chargement du fichier et choix du mode
+exemples/     grilles de départ et grilles attendues pour les tests
+livrable1/    livrable 1 : le PDF, les diagrammes UML (classes, activité, séquence) et l'environnement de développement
+```
+
+Par exemple, la classe `Grille` est déclarée dans `include/jeu/Grille.h` et codée dans `src/jeu/Grille.cpp`. Tout le code est dans le namespace `jdv`. On a fait les diagrammes sur draw.io, et on en a mis une copie en Mermaid dans [livrable1/](livrable1/) pour qu'ils s'affichent sur GitHub.
 
 ## Architecture
 
@@ -117,7 +124,7 @@ Les attributs sont privés, sauf `maxIterations` dans `Mode`, qui est protégé 
 
 ## Tests
 
-`./jeu_de_la_vie --test` lance la classe `Tests`. On a repris la classe de tests unitaires de la boucle 3 (`tests/UI_test.h`) : `test::printResult` affiche `[OK]` ou `[FAIL]` et compte les résultats.
+`./jeu_de_la_vie --test` lance la classe `Tests`. On a repris la classe de tests unitaires de la boucle 3 (`include/tests/UI_test.h`) : `test::printResult` affiche `[OK]` ou `[FAIL]` et compte les résultats.
 
 On vérifie :
 
